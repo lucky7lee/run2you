@@ -1039,7 +1039,7 @@ class Run2YouGame {
 
           if (isDestroyed) {
             this.destroyedCount++;
-            this.addFlowAndShield(4.5, 1);
+            this.addFlowAndShield(2.2, 1);
             const isBazooka = proj.type === 'bazooka';
             window.soundManager.playExplosion(isBazooka);
             if (isBazooka) {
@@ -1167,11 +1167,11 @@ class Run2YouGame {
       if (!obs.scoredPass && this.bike.worldX > obs.worldX + obs.width + 6) {
         obs.scoredPass = true;
         if (obs.isOverhead && this.bike.isGrounded) {
-          this.addFlowAndShield(4.5, 1);
+          this.addFlowAndShield(2.2, 1);
           window.soundManager.playNearMiss();
           this.effects.spawnFloatingText(this.bike.worldX, this.bike.y - 42, 'SLIPSTREAM', '#34d399');
         } else if (!obs.isOverhead && !this.bike.isAirplaneMode()) {
-          this.addFlowAndShield(2.6, 1);
+          this.addFlowAndShield(1.3, 1);
           if (this.combo > 0 && this.combo % 3 === 0) {
             window.soundManager.playNearMiss();
             this.effects.spawnFloatingText(this.bike.worldX, this.bike.y - 42, `CLEAN JUMP ×${this.combo}`, '#38bdf8');
