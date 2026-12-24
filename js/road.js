@@ -1,162 +1,233 @@
-// 50단계(총 20분 완주) 레벨 구조 및 아주 높은 언덕·다채로운 굴곡을 가진 네온 선(Line) 도로 모듈
+// 50단계(15분 완주) 다이내믹 지형 + 8개 감성 대기 바이옴 · 다층 패럴랙스 · 루미너스 에너지 리본 도로 모듈
 
 const ROAD_THEMES = [
   {
     id: 0,
-    sectorName: 'NEON HIGHWAY',
-    styleName: '복합 웨이브 & 고지대 언덕',
-    mainColor: '#00f3ff',
-    subColor: '#0066ff',
-    underStyle: 'pillars',
+    sectorName: 'SUNSET COAST',
+    styleName: '선셋 하이웨이',
+    skyTop: '#0d1333',
+    skyMid: '#3b1e54',
+    skyBot: '#f06a6c',
+    sunColor: '#fde68a',
+    sunGlow: '#fb7185',
+    mountainFar: '#261844',
+    mountainMid: '#181436',
+    roadFillTop: '#162044',
+    roadFillBot: '#070a18',
+    mainColor: '#38bdf8',
+    subColor: '#f472b6',
+    celestial: 'sun',
+    underStyle: 'cables',
     profile: 'high_hills',
-    amp1: 42,
-    freq1: 0.0022,
-    amp2: 24,
-    freq2: 0.0052
+    amp1: 44,
+    freq1: 0.0021,
+    amp2: 22,
+    freq2: 0.0050
   },
   {
     id: 1,
-    sectorName: 'MEGA PEAK HILLS',
-    styleName: '초대형 급경사 대언덕',
-    mainColor: '#a855f7',
-    subColor: '#6366f1',
+    sectorName: 'AURORA PASSAGE',
+    styleName: '오로라 대언덕',
+    skyTop: '#050e20',
+    skyMid: '#0c2d48',
+    skyBot: '#1d7874',
+    sunColor: '#a7f3d0',
+    sunGlow: '#34d399',
+    mountainFar: '#0b253c',
+    mountainMid: '#071a2d',
+    roadFillTop: '#0d2b3a',
+    roadFillBot: '#040c16',
+    mainColor: '#34d399',
+    subColor: '#38bdf8',
+    celestial: 'aurora',
     underStyle: 'truss',
     profile: 'mega_peaks',
-    amp1: 78,
+    amp1: 76,
     freq1: 0.0019,
-    amp2: 32,
-    freq2: 0.0048
+    amp2: 30,
+    freq2: 0.0047
   },
   {
     id: 2,
-    sectorName: 'SKY TERRACE',
-    styleName: '고원 절벽 & 급강하 단차',
-    mainColor: '#38bdf8',
-    subColor: '#0284c7',
-    underStyle: 'circuit',
+    sectorName: 'VELVET SKYLINE',
+    styleName: '벨벳 고원 궤도',
+    skyTop: '#100926',
+    skyMid: '#37195e',
+    skyBot: '#d95b8f',
+    sunColor: '#fbcfe8',
+    sunGlow: '#e879f9',
+    mountainFar: '#241345',
+    mountainMid: '#160d30',
+    roadFillTop: '#241442',
+    roadFillBot: '#080514',
+    mainColor: '#e879f9',
+    subColor: '#38bdf8',
+    celestial: 'moon',
+    underStyle: 'pillars',
     profile: 'steep_terrace',
     amp1: 68,
     freq1: 0.0018,
     amp2: 26,
-    freq2: 0.0055
+    freq2: 0.0054
   },
   {
     id: 3,
-    sectorName: 'CAMELBACK RIDGE',
-    styleName: '이중 낙타봉 & 깊은 계곡',
-    mainColor: '#818cf8',
-    subColor: '#4f46e5',
-    underStyle: 'equalizer',
+    sectorName: 'SOLAR CANYON',
+    styleName: '솔라 이중 능선',
+    skyTop: '#170a1c',
+    skyMid: '#5c2038',
+    skyBot: '#f59e0b',
+    sunColor: '#fef08a',
+    sunGlow: '#fb923c',
+    mountainFar: '#3d172c',
+    mountainMid: '#240f20',
+    roadFillTop: '#321628',
+    roadFillBot: '#0c0610',
+    mainColor: '#fbbf24',
+    subColor: '#fb7185',
+    celestial: 'sun',
+    underStyle: 'pulse',
     profile: 'double_crest',
-    amp1: 72,
+    amp1: 74,
     freq1: 0.0021,
-    amp2: 35,
-    freq2: 0.0062
+    amp2: 34,
+    freq2: 0.0061
   },
   {
     id: 4,
-    sectorName: 'ROLLERCOASTER',
-    styleName: '롤러코스터 급상승·급강하',
-    mainColor: '#2dd4bf',
-    subColor: '#0d9488',
-    underStyle: 'laserGrid',
+    sectorName: 'STARLIGHT FJORD',
+    styleName: '스타라이트 코스터',
+    skyTop: '#04091a',
+    skyMid: '#102752',
+    skyBot: '#38bdf8',
+    sunColor: '#e0f2fe',
+    sunGlow: '#7dd3fc',
+    mountainFar: '#0d2246',
+    mountainMid: '#081733',
+    roadFillTop: '#0e2446',
+    roadFillBot: '#040917',
+    mainColor: '#7dd3fc',
+    subColor: '#818cf8',
+    celestial: 'moon',
+    underStyle: 'cables',
     profile: 'coaster',
     amp1: 84,
-    freq1: 0.0024,
-    amp2: 38,
-    freq2: 0.0068
+    freq1: 0.0023,
+    amp2: 36,
+    freq2: 0.0066
   },
   {
     id: 5,
-    sectorName: 'TITAN SUMMIT',
-    styleName: '타이탄 최고봉 산악도로',
-    mainColor: '#c084fc',
-    subColor: '#7e22ce',
+    sectorName: 'SAKURA DUSK',
+    styleName: '사쿠라 타이탄 능선',
+    skyTop: '#140c29',
+    skyMid: '#46215c',
+    skyBot: '#f472b6',
+    sunColor: '#fce7f3',
+    sunGlow: '#f472b6',
+    mountainFar: '#2e1645',
+    mountainMid: '#1c0f30',
+    roadFillTop: '#2a1640',
+    roadFillBot: '#090614',
+    mainColor: '#f9a8d4',
+    subColor: '#a78bfa',
+    celestial: 'sun',
     underStyle: 'truss',
     profile: 'mega_peaks',
-    amp1: 92,
+    amp1: 90,
     freq1: 0.0017,
-    amp2: 36,
+    amp2: 34,
     freq2: 0.0050
   },
   {
     id: 6,
-    sectorName: 'QUANTUM STEP',
-    styleName: '퀀텀 계단식 고저차 궤도',
-    mainColor: '#60a5fa',
-    subColor: '#2563eb',
+    sectorName: 'EMERALD CITADEL',
+    styleName: '에메랄드 퀀텀 단차',
+    skyTop: '#05141e',
+    skyMid: '#0f3d47',
+    skyBot: '#2dd4bf',
+    sunColor: '#ccfbf1',
+    sunGlow: '#2dd4bf',
+    mountainFar: '#0a2b36',
+    mountainMid: '#061c26',
+    roadFillTop: '#0c2c38',
+    roadFillBot: '#040d14',
+    mainColor: '#5eead4',
+    subColor: '#38bdf8',
+    celestial: 'aurora',
     underStyle: 'pillars',
     profile: 'steep_terrace',
-    amp1: 76,
+    amp1: 78,
     freq1: 0.0020,
     amp2: 30,
     freq2: 0.0058
   },
   {
     id: 7,
-    sectorName: 'SYNTH CANYON',
-    styleName: '신스웨이브 대협곡 능선',
-    mainColor: '#e879f9',
-    subColor: '#a21caf',
-    underStyle: 'equalizer',
-    profile: 'double_crest',
-    amp1: 86,
+    sectorName: 'OVERDRIVE ZENITH',
+    styleName: '오버드라이브 제니스',
+    skyTop: '#070618',
+    skyMid: '#27125c',
+    skyBot: '#38bdf8',
+    sunColor: '#ffffff',
+    sunGlow: '#a78bfa',
+    mountainFar: '#191042',
+    mountainMid: '#0e0b2b',
+    roadFillTop: '#1a1545',
+    roadFillBot: '#050512',
+    mainColor: '#67e8f9',
+    subColor: '#f472b6',
+    celestial: 'aurora',
+    underStyle: 'pulse',
+    profile: 'coaster',
+    amp1: 92,
     freq1: 0.0023,
     amp2: 40,
-    freq2: 0.0066
-  },
-  {
-    id: 8,
-    sectorName: 'AERO BRIDGE',
-    styleName: '초고속 스카이 다이브',
-    mainColor: '#22d3ee',
-    subColor: '#0891b2',
-    underStyle: 'circuit',
-    profile: 'coaster',
-    amp1: 90,
-    freq1: 0.0025,
-    amp2: 42,
     freq2: 0.0072
-  },
-  {
-    id: 9,
-    sectorName: 'OVERDRIVE CORE',
-    styleName: '파이널 익스트림 대언덕',
-    mainColor: '#38ef7d',
-    subColor: '#11998e',
-    underStyle: 'laserGrid',
-    profile: 'mega_peaks',
-    amp1: 96,
-    freq1: 0.0022,
-    amp2: 44,
-    freq2: 0.0075
   }
 ];
 
+function hexToRgb(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function lerpHex(hexA, hexB, t) {
+  if (t <= 0) return hexA;
+  if (t >= 1) return hexB;
+  const a = hexToRgb(hexA);
+  const b = hexToRgb(hexB);
+  const r = Math.round(a[0] + (b[0] - a[0]) * t);
+  const g = Math.round(a[1] + (b[1] - a[1]) * t);
+  const bl = Math.round(a[2] + (b[2] - a[2]) * t);
+  return `rgb(${r},${g},${bl})`;
+}
+
 class NeonRoad {
   constructor() {
-    this.baseGroundRatio = 0.66; // 높은 언덕과 깊은 골짜기를 모두 수용하도록 중심선 배치
-    this.segmentStep = 12; // 급경사 언덕도 매끄러운 곡선으로 표현하도록 세밀하게 샘플링
+    this.baseGroundRatio = 0.68;
+    this.segmentStep = 10;
     this.bgStars = [];
+    this.lightMotes = [];
+    this.shootingStars = [];
+    this.time = 0;
     this.initBackground();
     this.buildLevelTable();
   }
 
-  // 1단계부터 50단계까지 죽지 않고 달릴 때 총 15분(900초 = 단계당 정확히 18초)이 걸리도록 레벨별 도로 길이 설정
+  // 1~50단계(단계당 18초 = 정확히 15분 완주) 속도 & 길이 테이블
   buildLevelTable() {
     this.maxLevel = 50;
-    this.secondsPerLevel = 18; // 50단계 * 18초 = 900초 (정확히 15분)
+    this.secondsPerLevel = 18;
     this.levels = [];
 
     let cumulativePx = 0;
     let cumulativeMeters = 0;
 
     for (let lv = 1; lv <= this.maxLevel; lv++) {
-      const progress = (lv - 1) / (this.maxLevel - 1); // 0.0 ~ 1.0
-      // 10레벨에서 "이제 빠르다!"는 체감이 확실히 들고, 50레벨에서 극한의 초고속(인간 최상위 실력자가 힘겹게 해낼 수준)을 내도록 곡선 설계
+      const progress = (lv - 1) / (this.maxLevel - 1);
       // LV.1: 310 px/s (112 km/h) -> LV.10: 492 px/s (177 km/h) -> LV.25: 674 px/s (243 km/h) -> LV.50: 910 px/s (328 km/h)
       const speedPx = Math.round(310 + Math.pow(progress, 0.70) * 600);
-      // 각 레벨을 통과하는 데 18초가 걸리도록 레벨별 도로 길이 산정 (총 50단계 = 정확히 15분 완주)
       const spanPx = speedPx * this.secondsPerLevel;
       const spanMeters = Math.round(spanPx / 28);
 
@@ -165,7 +236,8 @@ class NeonRoad {
       const startMeters = cumulativeMeters;
       const endMeters = cumulativeMeters + spanMeters;
 
-      const theme = ROAD_THEMES[(lv - 1) % ROAD_THEMES.length];
+      // 2레벨마다 새로운 감성 바이옴으로 전환되어 풍경이 꾸준히 진화
+      const theme = ROAD_THEMES[Math.floor((lv - 1) / 2) % ROAD_THEMES.length];
 
       this.levels.push({
         level: lv,
@@ -184,18 +256,30 @@ class NeonRoad {
     }
 
     this.totalClearPx = cumulativePx;
-    this.totalClearMeters = cumulativeMeters; // 50단계 완주 총 거리 (15분 소요)
+    this.totalClearMeters = cumulativeMeters;
   }
 
   initBackground() {
     this.bgStars = [];
-    for (let i = 0; i < 45; i++) {
+    for (let i = 0; i < 65; i++) {
       this.bgStars.push({
         xRatio: Math.random(),
-        yRatio: Math.random() * 0.65,
-        size: Math.random() * 2 + 0.8,
-        alpha: Math.random() * 0.65 + 0.2,
-        speedFactor: Math.random() * 0.08 + 0.02
+        yRatio: Math.random() * 0.56,
+        size: Math.random() * 1.9 + 0.6,
+        twinkleOffset: Math.random() * Math.PI * 2,
+        twinkleSpeed: 1.5 + Math.random() * 2.5,
+        speedFactor: Math.random() * 0.04 + 0.01
+      });
+    }
+
+    this.lightMotes = [];
+    for (let i = 0; i < 24; i++) {
+      this.lightMotes.push({
+        xRatio: Math.random(),
+        yRatio: 0.25 + Math.random() * 0.65,
+        radius: 1.2 + Math.random() * 2.2,
+        driftPhase: Math.random() * Math.PI * 2,
+        speedFactor: 0.12 + Math.random() * 0.18
       });
     }
   }
@@ -205,23 +289,43 @@ class NeonRoad {
       const lvData = this.levels[i];
       if (meters < lvData.endMeters) {
         const levelProgress = Math.max(0, Math.min(1, (meters - lvData.startMeters) / lvData.spanMeters));
-        return {
-          ...lvData,
-          levelProgress,
-          isClearedAll: false
-        };
+        return { ...lvData, levelProgress, isClearedAll: false };
       }
     }
     const last = this.levels[this.levels.length - 1];
-    return {
-      ...last,
-      levelProgress: 1,
-      isClearedAll: true
-    };
+    return { ...last, levelProgress: 1, isClearedAll: true };
   }
 
   getThemeByMeters(meters) {
     return this.getLevelDataByMeters(meters).theme;
+  }
+
+  // 스테이지 전환 시 하늘/도로 색상 부드럽게 보간
+  getBlendedPalette(meters) {
+    const lvData = this.getLevelDataByMeters(meters);
+    const themeA = lvData.theme;
+    const nextLv = Math.min(this.maxLevel, lvData.level + 1);
+    const themeB = this.levels[nextLv - 1].theme;
+    const blend = themeA.id !== themeB.id && lvData.levelProgress > 0.8
+      ? (lvData.levelProgress - 0.8) / 0.2
+      : 0;
+
+    if (blend <= 0) return themeA;
+
+    return {
+      ...themeA,
+      skyTop: lerpHex(themeA.skyTop, themeB.skyTop, blend),
+      skyMid: lerpHex(themeA.skyMid, themeB.skyMid, blend),
+      skyBot: lerpHex(themeA.skyBot, themeB.skyBot, blend),
+      sunColor: lerpHex(themeA.sunColor, themeB.sunColor, blend),
+      sunGlow: lerpHex(themeA.sunGlow, themeB.sunGlow, blend),
+      mountainFar: lerpHex(themeA.mountainFar, themeB.mountainFar, blend),
+      mountainMid: lerpHex(themeA.mountainMid, themeB.mountainMid, blend),
+      roadFillTop: lerpHex(themeA.roadFillTop, themeB.roadFillTop, blend),
+      roadFillBot: lerpHex(themeA.roadFillBot, themeB.roadFillBot, blend),
+      mainColor: lerpHex(themeA.mainColor, themeB.mainColor, blend),
+      subColor: lerpHex(themeA.subColor, themeB.subColor, blend)
+    };
   }
 
   worldXToMeters(worldX) {
@@ -232,77 +336,60 @@ class NeonRoad {
     return meters * 28;
   }
 
-  // 아주 높은 언덕, 깊은 계곡, 이중 능선, 고원 단차 등 다채로운 도로 굴곡 계산
   getRoadY(worldX, canvasHeight) {
     const baseLine = canvasHeight * this.baseGroundRatio;
-
-    // 초반 출발 구간 280px은 적응을 위해 완만하게 시작
-    if (worldX < 280) {
-      return baseLine;
-    }
+    if (worldX < 280) return baseLine;
 
     const activeX = worldX - 280;
-    const rampIn = Math.min(1, activeX / 400);
-
+    const rampIn = Math.min(1, activeX / 420);
     const meters = this.worldXToMeters(activeX);
     const lvData = this.getLevelDataByMeters(meters);
     const themeA = lvData.theme;
-    const nextThemeIdx = lvData.level % ROAD_THEMES.length;
-    const themeB = ROAD_THEMES[nextThemeIdx];
+    const nextLv = Math.min(this.maxLevel, lvData.level + 1);
+    const themeB = this.levels[nextLv - 1].theme;
 
-    const blend = lvData.levelProgress > 0.88 ? (lvData.levelProgress - 0.88) / 0.12 : 0;
-
+    const blend = lvData.levelProgress > 0.86 ? (lvData.levelProgress - 0.86) / 0.14 : 0;
     const yA = this.evalWavePattern(activeX, themeA, canvasHeight);
     const yB = this.evalWavePattern(activeX, themeB, canvasHeight);
     const waveOffset = (yA * (1 - blend) + yB * blend) * rampIn;
 
-    // 화면 상단 HUD와 하단 컨트롤 영역을 침범하지 않는 선에서 최대한 높고 깊은 언덕 허용
-    const minY = canvasHeight * 0.35; // 아주 높은 언덕 꼭대기 한계선
-    const maxY = canvasHeight * 0.82; // 깊은 골짜기 바닥 한계선
+    const minY = canvasHeight * 0.36;
+    const maxY = canvasHeight * 0.83;
     return Math.max(minY, Math.min(maxY, baseLine + waveOffset));
   }
 
   evalWavePattern(x, theme, canvasHeight) {
-    const heightScale = Math.min(1.12, Math.max(0.58, canvasHeight / 400));
+    const heightScale = Math.min(1.12, Math.max(0.56, canvasHeight / 400));
     const p = theme.profile;
-
-    // 주기적으로 등장하는 '초대형 높은 언덕(Mega Hill)' 융기 성분 (음수 Y가 화면 위쪽 = 높은 언덕)
-    const hillPulse = Math.pow(Math.max(0, Math.sin(x * 0.00095 + 0.7)), 3);
-    const megaHillBoost = -hillPulse * (theme.amp1 * 0.95);
+    const hillPulse = Math.pow(Math.max(0, Math.sin(x * 0.00092 + 0.7)), 3);
+    const megaHillBoost = -hillPulse * (theme.amp1 * 0.92);
 
     let rawWave = 0;
-
     if (p === 'mega_peaks') {
-      // 초대형 급경사 대언덕 + 깊은 계곡
       const bigWave = Math.sin(x * theme.freq1) * theme.amp1;
       const subWave = Math.cos(x * theme.freq2) * theme.amp2;
-      const sharpPeak = -Math.pow(Math.max(0, Math.sin(x * 0.0014)), 2) * 58;
+      const sharpPeak = -Math.pow(Math.max(0, Math.sin(x * 0.0014)), 2) * 56;
       rawWave = bigWave * 0.85 + subWave * 0.45 + sharpPeak + megaHillBoost * 0.5;
     } else if (p === 'steep_terrace') {
-      // 고원 절벽 & 계단식 급경사 슬로프
-      const plateau = Math.tanh(Math.sin(x * theme.freq1) * 3.2) * (theme.amp1 * 0.9);
-      const terraceStep = Math.tanh(Math.cos(x * 0.00085) * 4.0) * 42;
-      const ripple = Math.sin(x * theme.freq2) * (theme.amp2 * 0.5);
+      const plateau = Math.tanh(Math.sin(x * theme.freq1) * 3.0) * (theme.amp1 * 0.9);
+      const terraceStep = Math.tanh(Math.cos(x * 0.00085) * 3.8) * 40;
+      const ripple = Math.sin(x * theme.freq2) * (theme.amp2 * 0.45);
       rawWave = plateau + terraceStep + ripple;
     } else if (p === 'double_crest') {
-      // 낙타봉 이중 언덕 (연속 두 번 치솟는 높은 언덕)
       const s1 = Math.sin(x * theme.freq1);
       const doubleHump = (s1 - 0.45 * Math.sin(x * theme.freq1 * 2 + 0.8)) * theme.amp1;
       const detail = Math.cos(x * theme.freq2) * theme.amp2;
       rawWave = doubleHump + detail * 0.6 + megaHillBoost * 0.65;
     } else if (p === 'coaster') {
-      // 롤러코스터 급상승·급강하 복합 지형
       const drop = Math.sin(x * theme.freq1) * theme.amp1;
       const loopWave = Math.sin(x * theme.freq2 * 1.15) * theme.amp2;
-      const sub = Math.cos(x * 0.0011) * 45;
+      const sub = Math.cos(x * 0.0011) * 44;
       rawWave = drop * 0.8 + loopWave * 0.75 + sub;
     } else {
-      // high_hills: 완만한 웨이브를 달리다가 한 번씩 거대한 언덕이 솟구치는 지형
       const w1 = Math.sin(x * theme.freq1) * theme.amp1;
       const w2 = Math.cos(x * theme.freq2 + 1.3) * theme.amp2;
-      rawWave = w1 + w2 + megaHillBoost * 1.1;
+      rawWave = w1 + w2 + megaHillBoost * 1.05;
     }
-
     return rawWave * heightScale;
   }
 
@@ -313,182 +400,408 @@ class NeonRoad {
     return Math.atan2(y2 - y1, delta * 2);
   }
 
-  render(ctx, cameraX, canvasWidth, canvasHeight, bestRecordMeters, currentMeters) {
-    const theme = this.getThemeByMeters(currentMeters);
+  update(dt, canvasWidth, canvasHeight) {
+    this.time += dt;
+    // 간헐적 별똥별 연출
+    if (Math.random() < dt * 0.25 && this.shootingStars.length < 2) {
+      this.shootingStars.push({
+        x: canvasWidth * (0.45 + Math.random() * 0.55),
+        y: canvasHeight * (0.06 + Math.random() * 0.26),
+        vx: -380 - Math.random() * 240,
+        vy: 90 + Math.random() * 80,
+        life: 1
+      });
+    }
+    for (let i = this.shootingStars.length - 1; i >= 0; i--) {
+      const st = this.shootingStars[i];
+      st.x += st.vx * dt;
+      st.y += st.vy * dt;
+      st.life -= dt * 1.45;
+      if (st.life <= 0) this.shootingStars.splice(i, 1);
+    }
+  }
 
-    // 1. 배경 네온 별 & 원경 산맥
-    this.renderBackground(ctx, cameraX, canvasWidth, canvasHeight, theme);
+  render(ctx, cameraX, canvasWidth, canvasHeight, bestRecordMeters, currentMeters, speedPx = 310, isAirplane = false) {
+    const palette = this.getBlendedPalette(currentMeters);
+
+    // 1. 풍부한 대기 하늘 그라데이션 + 천체(해/달/오로라) + 3중 패럴랙스 산맥·도시 스카이라인
+    this.renderAtmosphereAndParallax(ctx, cameraX, canvasWidth, canvasHeight, palette, speedPx, isAirplane);
 
     // 2. 도로 선 샘플링
     const startX = Math.floor(cameraX / this.segmentStep) * this.segmentStep - this.segmentStep;
     const endX = cameraX + canvasWidth + this.segmentStep * 2;
-
     const points = [];
     for (let wx = startX; wx <= endX; wx += this.segmentStep) {
       const sx = wx - cameraX;
       const sy = this.getRoadY(wx, canvasHeight);
       points.push({ wx, sx, sy });
     }
-
     if (points.length < 2) return;
 
-    // 3. 도로 아래 구조물 장식
-    this.renderUnderStructure(ctx, points, canvasHeight, theme);
-
-    // 4. 도로 아래 은은한 그라데이션
+    // 3. 조각된 다크 글래스 지형 단면 채우기
     ctx.save();
-    const grad = ctx.createLinearGradient(0, canvasHeight * 0.35, 0, canvasHeight);
-    grad.addColorStop(0, theme.mainColor + '28');
-    grad.addColorStop(0.5, theme.subColor + '12');
-    grad.addColorStop(1, 'rgba(4, 4, 12, 0.0)');
+    const terrainGrad = ctx.createLinearGradient(0, canvasHeight * 0.36, 0, canvasHeight);
+    terrainGrad.addColorStop(0, palette.roadFillTop);
+    terrainGrad.addColorStop(0.55, palette.roadFillBot);
+    terrainGrad.addColorStop(1, '#04060f');
 
     ctx.beginPath();
-    ctx.moveTo(points[0].sx, canvasHeight);
+    ctx.moveTo(points[0].sx, canvasHeight + 4);
     for (let i = 0; i < points.length; i++) {
       ctx.lineTo(points[i].sx, points[i].sy);
     }
-    ctx.lineTo(points[points.length - 1].sx, canvasHeight);
+    ctx.lineTo(points[points.length - 1].sx, canvasHeight + 4);
     ctx.closePath();
-    ctx.fillStyle = grad;
+    ctx.fillStyle = terrainGrad;
     ctx.fill();
     ctx.restore();
 
-    // 5. 보조 하단 네온 라인
+    // 4. 세련된 도로 하단 건축 구조선 (케이블/트러스/필라/펄스)
+    this.renderUnderStructure(ctx, points, canvasHeight, palette);
+
+    // 5. 등고선 빛 리본 (도로 아래 2줄의 은은한 평행 에코 라인)
     ctx.save();
-    ctx.beginPath();
-    for (let i = 0; i < points.length; i++) {
-      const p = points[i];
-      if (i === 0) ctx.moveTo(p.sx, p.sy + 7);
-      else ctx.lineTo(p.sx, p.sy + 7);
-    }
-    ctx.strokeStyle = theme.subColor;
-    ctx.lineWidth = 1.8;
-    ctx.setLineDash(theme.profile === 'steep_terrace' ? [12, 7] : []);
-    ctx.stroke();
+    [10, 22].forEach((offset, idx) => {
+      ctx.beginPath();
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        if (i === 0) ctx.moveTo(p.sx, p.sy + offset);
+        else ctx.lineTo(p.sx, p.sy + offset);
+      }
+      ctx.strokeStyle = idx === 0 ? palette.subColor : palette.mainColor;
+      ctx.globalAlpha = idx === 0 ? 0.35 : 0.14;
+      ctx.lineWidth = idx === 0 ? 1.5 : 1.0;
+      ctx.stroke();
+    });
     ctx.restore();
 
-    // 6. 메인 네온 도로 선
+    // 6. 메인 루미너스 에너지 리본 도로 선 (소프트 블룸 + 선명한 코어 + 화이트 하이라이트)
     ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
     ctx.beginPath();
     for (let i = 0; i < points.length; i++) {
       const p = points[i];
       if (i === 0) ctx.moveTo(p.sx, p.sy);
       else ctx.lineTo(p.sx, p.sy);
     }
-    ctx.strokeStyle = theme.mainColor;
-    ctx.lineWidth = 4;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.shadowColor = theme.mainColor;
-    ctx.shadowBlur = 14;
+
+    // 와이드 소프트 글로우 레이어
+    ctx.strokeStyle = palette.mainColor;
+    ctx.globalAlpha = 0.24;
+    ctx.lineWidth = 14;
     ctx.stroke();
 
+    // 메인 선명 네온 리본
+    ctx.globalAlpha = 0.95;
+    ctx.lineWidth = 4.2;
+    ctx.shadowColor = palette.mainColor;
+    ctx.shadowBlur = 12;
+    ctx.stroke();
+
+    // 순백 스페큘러 상단 엣지
     ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 1.5;
     ctx.shadowBlur = 0;
+    ctx.globalAlpha = 0.92;
+    ctx.lineWidth = 1.6;
     ctx.stroke();
     ctx.restore();
 
-    // 7. 거리 표지판 및 최고 기록 비콘 표시
-    this.renderMilestones(ctx, cameraX, canvasWidth, canvasHeight, bestRecordMeters, theme);
+    // 7. 세련된 거리 표식 & 홀로그램 BEST RECORD 아치 게이트
+    this.renderMilestones(ctx, cameraX, canvasWidth, canvasHeight, bestRecordMeters, palette);
   }
 
-  renderBackground(ctx, cameraX, canvasWidth, canvasHeight, theme) {
+  renderAtmosphereAndParallax(ctx, cameraX, w, h, palette, speedPx, isAirplane) {
     ctx.save();
+
+    // 1. 하늘 3단 대기 그라데이션
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.85);
+    skyGrad.addColorStop(0, palette.skyTop);
+    skyGrad.addColorStop(0.55, palette.skyMid);
+    skyGrad.addColorStop(1, palette.skyBot);
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    // 2. 반짝이는 밤하늘 별들
     for (const s of this.bgStars) {
-      const px = ((s.xRatio * canvasWidth - cameraX * s.speedFactor) % canvasWidth + canvasWidth) % canvasWidth;
-      const py = s.yRatio * canvasHeight;
-      ctx.fillStyle = `rgba(200, 240, 255, ${s.alpha})`;
-      ctx.fillRect(px, py, s.size, s.size);
-    }
-
-    const mountSpan = 160;
-    const parallaxX = cameraX * 0.15;
-    const firstIdx = Math.floor(parallaxX / mountSpan) - 1;
-    const count = Math.ceil(canvasWidth / mountSpan) + 3;
-    const horizonY = canvasHeight * 0.72;
-
-    ctx.beginPath();
-    for (let i = 0; i <= count; i++) {
-      const mIdx = firstIdx + i;
-      const mx = mIdx * mountSpan - parallaxX;
-      const hSeed = Math.abs(Math.sin(mIdx * 1.9 + 0.5)) * 0.18 + 0.05;
-      const my = horizonY - canvasHeight * hSeed;
-      if (i === 0) ctx.moveTo(mx, my);
-      else ctx.lineTo(mx, my);
-    }
-    ctx.strokeStyle = theme.subColor + '40';
-    ctx.lineWidth = 1.4;
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  renderUnderStructure(ctx, points, canvasHeight, theme) {
-    ctx.save();
-    ctx.strokeStyle = theme.mainColor + '38';
-    ctx.lineWidth = 1.1;
-
-    if (theme.underStyle === 'pillars') {
-      for (let i = 0; i < points.length; i += 4) {
-        const p = points[i];
-        if (Math.floor(p.wx / this.segmentStep) % 4 === 0) {
-          ctx.beginPath();
-          ctx.moveTo(p.sx, p.sy + 7);
-          ctx.lineTo(p.sx, canvasHeight);
-          ctx.stroke();
-        }
-      }
-    } else if (theme.underStyle === 'truss') {
+      const px = ((s.xRatio * w - cameraX * s.speedFactor) % w + w) % w;
+      const py = s.yRatio * h;
+      const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(this.time * s.twinkleSpeed + s.twinkleOffset));
+      ctx.fillStyle = `rgba(255, 255, 255, ${twinkle * 0.72})`;
       ctx.beginPath();
-      for (let i = 0; i < points.length - 2; i += 2) {
-        const p1 = points[i];
-        const p2 = points[i + 2];
-        ctx.moveTo(p1.sx, p1.sy + 7);
-        ctx.lineTo((p1.sx + p2.sx) * 0.5, p1.sy + 34);
-        ctx.lineTo(p2.sx, p2.sy + 7);
-      }
+      ctx.arc(px, py, s.size * 0.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 별똥별
+    for (const st of this.shootingStars) {
+      const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 0.12, st.y - st.vy * 0.12);
+      grad.addColorStop(0, `rgba(255, 255, 255, ${st.life})`);
+      grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(st.x, st.y);
+      ctx.lineTo(st.x - st.vx * 0.12, st.y - st.vy * 0.12);
       ctx.stroke();
-    } else if (theme.underStyle === 'circuit') {
-      for (let i = 0; i < points.length; i += 3) {
-        const p = points[i];
-        if (Math.floor(p.wx / this.segmentStep) % 3 === 0) {
-          ctx.beginPath();
-          ctx.moveTo(p.sx, p.sy + 7);
-          ctx.lineTo(p.sx, p.sy + 24);
-          ctx.lineTo(p.sx - 10, p.sy + 34);
-          ctx.stroke();
-          ctx.fillStyle = theme.mainColor + '88';
-          ctx.fillRect(p.sx - 12, p.sy + 32, 3.5, 3.5);
-        }
-      }
-    } else if (theme.underStyle === 'equalizer') {
-      for (let i = 0; i < points.length; i += 2) {
-        const p = points[i];
-        const barLen = 12 + Math.abs(Math.sin(p.wx * 0.03)) * 32;
+    }
+
+    // 3. 바이옴별 천체 (선셋 태양 / 빛나는 달 / 오로라 커튼)
+    const cx = w * 0.72;
+    const cy = h * 0.30;
+    const celR = Math.min(w, h) * 0.14;
+
+    if (palette.celestial === 'aurora') {
+      // 물결치는 오로라 보레알리스 빛 커튼
+      for (let band = 0; band < 2; band++) {
+        ctx.save();
+        ctx.globalAlpha = 0.18 - band * 0.05;
+        const aGrad = ctx.createLinearGradient(0, h * 0.05, 0, h * 0.45);
+        aGrad.addColorStop(0, 'rgba(0,0,0,0)');
+        aGrad.addColorStop(0.5, band === 0 ? palette.mainColor : palette.subColor);
+        aGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = aGrad;
         ctx.beginPath();
-        ctx.moveTo(p.sx, p.sy + 10);
-        ctx.lineTo(p.sx, p.sy + 10 + barLen);
+        ctx.moveTo(0, h * 0.42);
+        for (let x = 0; x <= w; x += 28) {
+          const y = h * (0.14 + band * 0.08) + Math.sin(x * 0.0055 + this.time * (0.7 + band * 0.3) + band) * 28;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h * 0.45);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // 천체 광륜(Atmospheric Halo)
+    const haloGrad = ctx.createRadialGradient(cx, cy, celR * 0.2, cx, cy, celR * 3.1);
+    haloGrad.addColorStop(0, palette.sunColor);
+    haloGrad.addColorStop(0.32, palette.sunGlow);
+    haloGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.save();
+    ctx.globalAlpha = palette.celestial === 'aurora' ? 0.28 : 0.42;
+    ctx.fillStyle = haloGrad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, celR * 3.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 태양 또는 달 본체 (원형 클리핑으로 슬라이스가 완벽히 태양 내부에만 그려지도록 처리)
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, celR, 0, Math.PI * 2);
+    ctx.clip();
+
+    const discGrad = ctx.createLinearGradient(cx, cy - celR, cx, cy + celR);
+    discGrad.addColorStop(0, '#ffffff');
+    discGrad.addColorStop(0.55, palette.sunColor);
+    discGrad.addColorStop(1, palette.sunGlow);
+    ctx.fillStyle = discGrad;
+    ctx.fillRect(cx - celR, cy - celR, celR * 2, celR * 2);
+
+    if (palette.celestial === 'sun') {
+      // 세련된 신스웨이브 선셋 수평 슬라이스 (태양 원 내부에만 정교하게 컷팅)
+      ctx.fillStyle = palette.skyMid;
+      ctx.globalAlpha = 0.62;
+      for (let i = 0; i < 4; i++) {
+        const sy = cy + celR * (0.16 + i * 0.2);
+        ctx.fillRect(cx - celR, sy, celR * 2, 1.8 + i * 1.3);
+      }
+    } else if (palette.celestial === 'moon') {
+      // 초승달 음영 컷
+      ctx.fillStyle = palette.skyMid;
+      ctx.globalAlpha = 0.78;
+      ctx.beginPath();
+      ctx.arc(cx - celR * 0.34, cy - celR * 0.16, celR * 0.88, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 4. 원경 산맥 레이어 1 (가장 먼 봉우리)
+    this.drawMountainLayer(ctx, cameraX * 0.06, w, h, h * 0.70, 170, 0.24, palette.mountainFar, 0.78);
+
+    // 5. 중경 미래도시 스카이라인 실루엣 (은은한 도시 불빛)
+    this.drawCitySkylineLayer(ctx, cameraX * 0.12, w, h, palette);
+
+    // 6. 근경 안개 언덕 레이어 2
+    this.drawMountainLayer(ctx, cameraX * 0.22, w, h, h * 0.78, 125, 0.15, palette.mountainMid, 0.92);
+
+    // 7. 지평선 소프트 안개 베일 (깊이감 극대화)
+    const mistGrad = ctx.createLinearGradient(0, h * 0.48, 0, h * 0.78);
+    mistGrad.addColorStop(0, 'rgba(255,255,255,0)');
+    mistGrad.addColorStop(0.65, 'rgba(255,255,255,0.06)');
+    mistGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = mistGrad;
+    ctx.fillRect(0, h * 0.48, w, h * 0.3);
+
+    // 8. 부유하는 빛 입자 (Ambient Motes)
+    for (const m of this.lightMotes) {
+      const px = ((m.xRatio * w - cameraX * m.speedFactor) % w + w) % w;
+      const py = m.yRatio * h + Math.sin(this.time * 1.4 + m.driftPhase) * 10;
+      ctx.fillStyle = palette.mainColor;
+      ctx.globalAlpha = 0.22;
+      ctx.beginPath();
+      ctx.arc(px, py, m.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // 9. 고속 질주 / 비행기 모드 시네마틱 스피드라인
+    if (speedPx > 460 || isAirplane) {
+      const intensity = isAirplane ? 0.36 : Math.min(0.28, (speedPx - 460) / 1400);
+      ctx.strokeStyle = isAirplane ? '#fde047' : '#ffffff';
+      ctx.globalAlpha = intensity;
+      ctx.lineWidth = 1.2;
+      const count = isAirplane ? 14 : 8;
+      for (let i = 0; i < count; i++) {
+        const seed = i * 97.3;
+        const sx = ((w - ((this.time * (900 + i * 70) + seed * 20) % (w + 220))) + w + 220) % (w + 220) - 110;
+        const sy = ((seed * 13.7) % (h * 0.72)) + h * 0.08;
+        const len = 45 + (i % 4) * 32;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx + len, sy);
         ctx.stroke();
       }
-    } else {
-      ctx.beginPath();
-      for (let i = 0; i < points.length; i += 3) {
-        const p = points[i];
-        ctx.moveTo(p.sx, p.sy + 7);
-        ctx.lineTo(p.sx - 24, canvasHeight);
-      }
-      ctx.stroke();
+      ctx.globalAlpha = 1;
     }
 
     ctx.restore();
   }
 
-  renderMilestones(ctx, cameraX, canvasWidth, canvasHeight, bestRecordMeters, theme) {
+  drawMountainLayer(ctx, scrollX, w, h, baseY, span, heightAmp, color, alpha) {
+    const firstIdx = Math.floor(scrollX / span) - 2;
+    const count = Math.ceil(w / span) + 5;
+    const pts = [];
+    for (let i = 0; i <= count; i++) {
+      const idx = firstIdx + i;
+      const x = idx * span - scrollX;
+      const peak =
+        (0.5 + 0.5 * Math.sin(idx * 1.37 + 0.4)) * heightAmp * 0.65 +
+        (0.5 + 0.5 * Math.cos(idx * 0.71 + 1.2)) * heightAmp * 0.35;
+      pts.push({ x, y: baseY - h * peak });
+    }
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, h + 10);
+    ctx.lineTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length - 1; i++) {
+      const xc = (pts[i].x + pts[i + 1].x) * 0.5;
+      const yc = (pts[i].y + pts[i + 1].y) * 0.5;
+      ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+    }
+    const last = pts[pts.length - 1];
+    ctx.lineTo(last.x, last.y);
+    ctx.lineTo(last.x, h + 10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  drawCitySkylineLayer(ctx, scrollX, w, h, palette) {
+    const span = 54;
+    const firstIdx = Math.floor(scrollX / span) - 1;
+    const count = Math.ceil(w / span) + 3;
+    const baseY = h * 0.76;
+
+    ctx.save();
+    for (let i = 0; i <= count; i++) {
+      const idx = firstIdx + i;
+      const hash = Math.abs(Math.sin(idx * 12.9898) * 43758.5453) % 1;
+      if (hash < 0.34) continue; // 도시와 자연 구간이 번갈아 나오도록 여백 생성
+      const bx = idx * span - scrollX;
+      const bw = 20 + (hash * 22);
+      const bh = h * (0.06 + (hash * 0.14));
+      const by = baseY - bh;
+
+      ctx.fillStyle = palette.mountainMid;
+      ctx.globalAlpha = 0.62;
+      ctx.fillRect(bx, by, bw, bh + h * 0.25);
+
+      // 건물 상단 미세한 네온 포인트 라이트
+      if (hash > 0.72) {
+        ctx.fillStyle = palette.mainColor;
+        ctx.globalAlpha = 0.45;
+        ctx.fillRect(bx + bw * 0.2, by + 4, bw * 0.6, 1.5);
+      }
+    }
+    ctx.restore();
+  }
+
+  renderUnderStructure(ctx, points, canvasHeight, palette) {
+    ctx.save();
+    ctx.strokeStyle = palette.mainColor;
+    ctx.lineWidth = 1.0;
+
+    if (palette.underStyle === 'cables') {
+      // 현수교 대각선 케이블 패턴
+      ctx.globalAlpha = 0.16;
+      for (let i = 0; i < points.length; i += 4) {
+        const p = points[i];
+        if (Math.floor(p.wx / this.segmentStep) % 8 === 0) {
+          ctx.beginPath();
+          ctx.moveTo(p.sx, p.sy + 6);
+          ctx.lineTo(p.sx, canvasHeight);
+          ctx.moveTo(p.sx, p.sy + 6);
+          ctx.lineTo(p.sx - 36, p.sy + 54);
+          ctx.stroke();
+        }
+      }
+    } else if (palette.underStyle === 'truss') {
+      // 정밀 교량 트러스
+      ctx.globalAlpha = 0.18;
+      ctx.beginPath();
+      for (let i = 0; i < points.length - 3; i += 3) {
+        const p1 = points[i];
+        const p2 = points[i + 3];
+        ctx.moveTo(p1.sx, p1.sy + 6);
+        ctx.lineTo((p1.sx + p2.sx) * 0.5, p1.sy + 32);
+        ctx.lineTo(p2.sx, p2.sy + 6);
+      }
+      ctx.stroke();
+    } else if (palette.underStyle === 'pillars') {
+      // 미니멀 건축 기둥 & 광노드
+      ctx.globalAlpha = 0.2;
+      for (let i = 0; i < points.length; i += 5) {
+        const p = points[i];
+        if (Math.floor(p.wx / this.segmentStep) % 5 === 0) {
+          ctx.beginPath();
+          ctx.moveTo(p.sx, p.sy + 6);
+          ctx.lineTo(p.sx, canvasHeight);
+          ctx.stroke();
+          ctx.fillStyle = palette.subColor;
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy + 18, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    } else {
+      // 이퀄라이저 빛 기둥
+      ctx.globalAlpha = 0.22;
+      for (let i = 0; i < points.length; i += 2) {
+        const p = points[i];
+        const barLen = 14 + Math.abs(Math.sin(p.wx * 0.025 + this.time * 2)) * 34;
+        ctx.beginPath();
+        ctx.moveTo(p.sx, p.sy + 9);
+        ctx.lineTo(p.sx, p.sy + 9 + barLen);
+        ctx.stroke();
+      }
+    }
+
+    ctx.restore();
+  }
+
+  renderMilestones(ctx, cameraX, canvasWidth, canvasHeight, bestRecordMeters, palette) {
     const startMeter = Math.floor(this.worldXToMeters(cameraX) / 100) * 100;
     const endMeter = this.worldXToMeters(cameraX + canvasWidth) + 50;
 
     ctx.save();
-    ctx.font = '800 10px sans-serif';
+    ctx.font = '700 10px "JetBrains Mono", sans-serif';
     ctx.textAlign = 'center';
 
     for (let m = Math.max(100, startMeter); m <= endMeter; m += 100) {
@@ -497,37 +810,50 @@ class NeonRoad {
       if (sx < -40 || sx > canvasWidth + 40) continue;
       const sy = this.getRoadY(wx, canvasHeight);
 
-      ctx.strokeStyle = theme.mainColor + '88';
-      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.moveTo(sx, sy);
-      ctx.lineTo(sx, sy + 20);
+      ctx.moveTo(sx, sy + 2);
+      ctx.lineTo(sx, sy + 18);
       ctx.stroke();
 
-      ctx.fillStyle = 'rgba(240, 246, 255, 0.68)';
-      ctx.fillText(`${m}m`, sx, sy + 32);
+      ctx.fillStyle = 'rgba(248, 250, 252, 0.58)';
+      ctx.fillText(`${m}m`, sx, sy + 30);
     }
 
+    // 세련된 홀로그램 BEST RECORD 라이트 게이트
     if (bestRecordMeters >= 15) {
       const bestWx = this.metersToWorldX(bestRecordMeters);
       const bestSx = bestWx - cameraX;
-      if (bestSx >= -80 && bestSx <= canvasWidth + 80) {
+      if (bestSx >= -90 && bestSx <= canvasWidth + 90) {
         const bestSy = this.getRoadY(bestWx, canvasHeight);
-        ctx.strokeStyle = '#ffe600';
-        ctx.lineWidth = 2.5;
-        ctx.shadowColor = '#ffe600';
-        ctx.shadowBlur = 12;
+        const beamGrad = ctx.createLinearGradient(bestSx, bestSy, bestSx, bestSy - 110);
+        beamGrad.addColorStop(0, 'rgba(251, 191, 36, 0.9)');
+        beamGrad.addColorStop(0.65, 'rgba(251, 191, 36, 0.25)');
+        beamGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+
+        ctx.fillStyle = beamGrad;
+        ctx.fillRect(bestSx - 3, bestSy - 110, 6, 110);
+
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(bestSx, bestSy);
-        ctx.lineTo(bestSx, bestSy - 90);
+        ctx.lineTo(bestSx, bestSy - 96);
         ctx.stroke();
 
-        ctx.fillStyle = '#ffe600';
-        ctx.fillRect(bestSx - 38, bestSy - 108, 76, 18);
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = '#050510';
-        ctx.font = '900 10px sans-serif';
-        ctx.fillText(`★ BEST ${bestRecordMeters}m`, bestSx, bestSy - 95);
+        // 미니멀 글래스 태그
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.roundRect(bestSx - 42, bestSy - 118, 84, 20, 99);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#fde047';
+        ctx.font = '800 10px "JetBrains Mono", sans-serif';
+        ctx.fillText(`BEST ${bestRecordMeters}m`, bestSx, bestSy - 104);
       }
     }
     ctx.restore();
