@@ -1039,7 +1039,7 @@ class Run2YouGame {
 
           if (isDestroyed) {
             this.destroyedCount++;
-            this.addFlowAndShield(14, 1);
+            this.addFlowAndShield(4.5, 1);
             const isBazooka = proj.type === 'bazooka';
             window.soundManager.playExplosion(isBazooka);
             if (isBazooka) {
@@ -1084,7 +1084,7 @@ class Run2YouGame {
       const { sx, sy } = sh.getScreenPos(cameraX, this.road, this.height);
       const dist = Math.hypot(bikeScreenPos.sx - sx, bikeScreenPos.sy - sy);
       if (dist < (this.bike.isAirplaneMode() ? 64 : 32)) {
-        this.addFlowAndShield(10, 1);
+        this.addFlowAndShield(3.3, 1);
         window.soundManager.playShard(this.combo);
         this.effects.spawnExplosion(sh.worldX, sy, '#34d399', 6, false);
         this.shards.splice(i, 1);
@@ -1167,11 +1167,11 @@ class Run2YouGame {
       if (!obs.scoredPass && this.bike.worldX > obs.worldX + obs.width + 6) {
         obs.scoredPass = true;
         if (obs.isOverhead && this.bike.isGrounded) {
-          this.addFlowAndShield(14, 1);
+          this.addFlowAndShield(4.5, 1);
           window.soundManager.playNearMiss();
           this.effects.spawnFloatingText(this.bike.worldX, this.bike.y - 42, 'SLIPSTREAM', '#34d399');
         } else if (!obs.isOverhead && !this.bike.isAirplaneMode()) {
-          this.addFlowAndShield(8, 1);
+          this.addFlowAndShield(2.6, 1);
           if (this.combo > 0 && this.combo % 3 === 0) {
             window.soundManager.playNearMiss();
             this.effects.spawnFloatingText(this.bike.worldX, this.bike.y - 42, `CLEAN JUMP ×${this.combo}`, '#38bdf8');
