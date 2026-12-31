@@ -1,10 +1,11 @@
-// RUN 2 YOU · Overdrive 메인 게임 엔진
-// 레티나 고해상도 렌더링, 50단계(15분 완주) · 일반/고수(1.5×)/달인(2.25×), 프리즘 실드/콤보 플로우, 비행기 5회(7초 무적)
+// RUN 2 YOU · Overdrive — Core Game Engine
+// Retina DPR rendering, 50-Stage (15-min) runner balance with rhythmic pacing waves,
+// Normal / Pro (1.5x) / Master (2.25x) tiers, Aegis Shield, Flow Combo, and 5x 7s Hyper-Jet runs.
 
 const MASTERY_TIERS = [
-  { index: 0, id: 'normal', name: '일반', badge: '일반', obstacleMult: 1.0, color: '#38bdf8' },
-  { index: 1, id: 'gosu', name: '고수', badge: '고수 1.5×', obstacleMult: 1.5, color: '#fb923c' },
-  { index: 2, id: 'dalin', name: '달인', badge: '달인 2.25×', obstacleMult: 2.25, color: '#f472b6' }
+  { index: 0, id: 'normal', name: 'NORMAL', badge: 'NORMAL', obstacleMult: 1.0, color: '#38bdf8' },
+  { index: 1, id: 'pro', name: 'PRO', badge: 'PRO 1.5×', obstacleMult: 1.5, color: '#fb923c' },
+  { index: 2, id: 'master', name: 'MASTER', badge: 'MASTER 2.25×', obstacleMult: 2.25, color: '#f472b6' }
 ];
 
 class Run2YouGame {
@@ -21,10 +22,10 @@ class Run2YouGame {
     this.items = [];
     this.shards = [];
 
-    // 상태: 'menu' | 'playing' | 'paused' | 'gameover' | 'victory'
+    // State: 'menu' | 'playing' | 'paused' | 'gameover' | 'victory'
     this.state = 'menu';
 
-    // 저장 데이터 로드
+    // Persistent profile
     this.bestMeters = this.loadInt('run2you_best_meters', 0);
     this.unlockedTier = this.loadInt('run2you_unlocked_tier', 0);
     this.tierIndex = 0;
@@ -37,30 +38,35 @@ class Run2YouGame {
     this.destroyedCount = 0;
     this.runTimeSeconds = 0;
 
-    // 콤보 플로우 & 에이지스 1회 방어 실드
+    // Flow Combo & 1-Hit Aegis Shield
     this.combo = 0;
     this.maxCombo = 1;
     this.comboTimer = 0;
     this.shieldCharge = 0;
 
-    // 시작 무장: 총알 9발, 노바 바주카 1발
+    // Starting loadout: 9 Pulse rounds + 1 Nova Bazooka
     this.bulletAmmo = 9;
     this.bazookaAmmo = 1;
     this.bulletCooldown = 0;
     this.bazookaCooldown = 0;
 
+    // 50-Stage progression & speed state
     this.level = 1;
     this.maxLevel = 50;
-    this.speedPx = 310;
+    this.speedPx = 300;
     this.currentBiomeId = 0;
 
-    // 스폰 커서
-    this.nextObstacleWx = 720;
+    // Procedural director cursors & fairness memory
+    this.nextObstacleWx = 760;
     this.nextItemWx = 2600;
-    this.nextShardClusterWx = 560;
+    this.nextShardClusterWx = 500;
     this.airplaneSpawnWxQueue = [];
+    this.spawnCounter = 0;
+    this.lastSpawnedWasGround = false;
+    this.lastSpawnedWasTallOverhead = false;
+    this.lastSpawnedWidth = 0;
 
-    // 연출 타이머 (히트스톱, 화면 플래시, 흔들림, 폭죽)
+    // Cinematic feedback timers
     this.hitstopTimer = 0;
     this.flashAlpha = 0;
     this.flashColor = '#ffffff';
@@ -154,7 +160,6 @@ class Run2YouGame {
     this.elStartBest = document.getElementById('start-best-score');
     this.elStartBest.textContent = `${this.bestMeters.toLocaleString()} m`;
 
-    // 강제 가로 회전 버튼
     const btnForceLandscape = document.getElementById('btn-force-landscape');
     if (btnForceLandscape) {
       btnForceLandscape.addEventListener('click', () => {
@@ -164,7 +169,7 @@ class Run2YouGame {
       });
     }
 
-    // 스킨 선택
+    // Bike Skin Picker
     document.querySelectorAll('#skin-picker .skin-dot').forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = parseInt(btn.dataset.skin, 10) || 0;
@@ -176,13 +181,13 @@ class Run2YouGame {
       });
     });
 
-    // 등급(일반 / 고수 / 달인) 선택
+    // Difficulty Tier Picker
     document.querySelectorAll('#tier-picker .tier-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = parseInt(btn.dataset.tier, 10) || 0;
         if (idx > this.unlockedTier) {
-          const reqName = idx === 1 ? '일반' : '고수';
-          this.showBanner('LOCKED TIER', `${reqName} 50단계 완주 시 해금됩니다`, '#fb923c', 1800);
+          const reqName = idx === 1 ? 'NORMAL' : 'PRO';
+          this.showBanner('TIER LOCKED', `Clear ${reqName} Stage 50`, 'Complete all 50 stages to unlock this tier', '#fb923c', 1900);
           return;
         }
         this.tierIndex = idx;
@@ -191,7 +196,7 @@ class Run2YouGame {
       });
     });
 
-    // 가이드 시트 열기/닫기
+    // How to Play Modal
     document.getElementById('btn-open-guide').addEventListener('click', () => {
       this.modalGuide.classList.remove('hidden');
     });
@@ -205,7 +210,7 @@ class Run2YouGame {
       this.startGame();
     });
 
-    // 시작 / 재시작 / 타이틀 복귀
+    // Start / Retry / Back to Title
     document.getElementById('btn-start-game').addEventListener('click', () => {
       window.soundManager.init();
       this.tryLockLandscape();
@@ -231,7 +236,7 @@ class Run2YouGame {
     document.getElementById('btn-back-title').addEventListener('click', goBackToTitle);
     document.getElementById('btn-back-title-pause').addEventListener('click', goBackToTitle);
 
-    // 50단계 완주 후 상위 등급 진출
+    // Tier Promotion Button after clearing Stage 50
     if (this.btnNextTier) {
       this.btnNextTier.addEventListener('click', () => {
         window.soundManager.init();
@@ -242,7 +247,7 @@ class Run2YouGame {
       });
     }
 
-    // 일시정지 / 재개
+    // Pause / Resume / Restart
     document.getElementById('btn-pause').addEventListener('click', () => {
       if (this.state === 'playing') this.pauseGame();
       else if (this.state === 'paused') this.resumeGame();
@@ -253,14 +258,14 @@ class Run2YouGame {
       this.startGame();
     });
 
-    // 좌우 컨트롤 전환
+    // Left / Right Thumb Swap
     const toggleHandLayout = () => {
       this.elTouchControls.classList.toggle('swapped');
     };
     document.getElementById('btn-swap-hand').addEventListener('click', toggleHandLayout);
     document.getElementById('btn-toggle-hand-modal').addEventListener('click', toggleHandLayout);
 
-    // BGM & SFX 개별 토글
+    // Music & SFX toggles
     document.getElementById('btn-music').addEventListener('click', () => {
       const on = window.soundManager.toggleMusic();
       document.getElementById('ico-music-on').classList.toggle('hidden', !on);
@@ -337,7 +342,7 @@ class Run2YouGame {
       setTimeout(() => this.btnBazooka.classList.remove('active'), 120);
     });
 
-    // 캔버스 여백 터치 (점프 쪽 반화면 = 점프, 반대쪽 = 펄스 발사)
+    // Direct half-screen tap fallback for fast thumb play
     this.canvas.addEventListener('pointerdown', (e) => {
       if (this.state !== 'playing') return;
       const isSwapped = this.elTouchControls.classList.contains('swapped');
@@ -362,7 +367,7 @@ class Run2YouGame {
       }
     });
 
-    // 키보드 보조 지원
+    // Desktop keyboard support
     window.addEventListener('keydown', (e) => {
       if (this.state !== 'playing') return;
       if ((e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') && !e.repeat) {
@@ -385,7 +390,7 @@ class Run2YouGame {
     });
   }
 
-  // 레티나 고해상도 DPR 대응 리사이즈
+  // Crisp Retina DPR canvas resize
   resize() {
     const wrapper = document.getElementById('app-wrapper');
     const w = wrapper.clientWidth || window.innerWidth;
@@ -398,7 +403,7 @@ class Run2YouGame {
     this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
   }
 
-  // 15분(50레벨) 코스 중 비행기 변신 아이템(7초 무적) 5회 랜덤 배치
+  // Schedule 5 random Hyper-Jet relics across the 15-minute 50-stage run
   buildAirplaneSchedule() {
     this.airplaneSpawnWxQueue = [];
     const totalPx = this.road.totalClearPx;
@@ -437,19 +442,23 @@ class Run2YouGame {
     this.comboTimer = 0;
     this.shieldCharge = 0;
 
-    // 시작 무장: 총알 9발, 바주카 1발
+    // Starting loadout: 9 Pulse rounds + 1 Nova Bazooka
     this.bulletAmmo = 9;
     this.bazookaAmmo = 1;
     this.bulletCooldown = 0;
     this.bazookaCooldown = 0;
 
     this.level = 1;
-    this.speedPx = 310;
+    this.speedPx = 300;
     this.currentBiomeId = 0;
 
-    this.nextObstacleWx = 760;
+    this.nextObstacleWx = 780;
     this.nextItemWx = 2400 + Math.random() * 1800;
-    this.nextShardClusterWx = 480;
+    this.nextShardClusterWx = 460;
+    this.spawnCounter = 0;
+    this.lastSpawnedWasGround = false;
+    this.lastSpawnedWasTallOverhead = false;
+    this.lastSpawnedWidth = 0;
     this.buildAirplaneSchedule();
 
     this.hitstopTimer = 0;
@@ -475,9 +484,9 @@ class Run2YouGame {
     this.showBanner(
       `${tier.badge} · 50 STAGES`,
       'STAGE 01',
-      'SUNSET COAST · 15분 완주 챌린지',
+      'SUNSET COAST · 15-MIN CHALLENGE',
       tier.color,
-      2100
+      2000
     );
   }
 
@@ -539,7 +548,6 @@ class Run2YouGame {
       this.effects.spawnExplosion(this.bike.worldX, this.bike.y - 24, '#34d399', 42, true);
       this.effects.spawnExplosion(this.bike.worldX + 80, this.bike.y - 70, '#fde047', 38, true);
 
-      // 다음 등급 영구 해금
       if (this.tierIndex < MASTERY_TIERS.length - 1 && this.unlockedTier < this.tierIndex + 1) {
         this.unlockedTier = this.tierIndex + 1;
         this.saveInt('run2you_unlocked_tier', this.unlockedTier);
@@ -564,44 +572,55 @@ class Run2YouGame {
     const reasonEl = document.getElementById('crash-reason');
     const retryBtn = document.getElementById('btn-retry');
 
+    // Stage progress strip inside result modal
+    const lvData = this.road.getLevelDataByMeters(this.currentMeters);
+    const totalPct = isFinalClear
+      ? 100
+      : Math.min(99, Math.round(((this.level - 1 + lvData.levelProgress) / this.maxLevel) * 100));
+    document.getElementById('res-stage-progress-lbl').textContent = `STAGE ${String(this.level).padStart(2, '0')} / 50 (${totalPct}%)`;
+    document.getElementById('res-next-goal-lbl').textContent = isFinalClear
+      ? 'ALL 50 STAGES CLEARED!'
+      : `NEXT GOAL: LV.${String(Math.min(50, this.level + 1)).padStart(2, '0')}`;
+    document.getElementById('res-stage-progress-fill').style.width = `${totalPct}%`;
+
     if (isFinalClear) {
       ribbon.classList.remove('hidden');
       if (this.tierIndex === 0) {
-        ribbon.textContent = 'STAGE 50 CLEAR · 고수 등급 해금';
+        ribbon.textContent = 'STAGE 50 CLEARED · PRO TIER UNLOCKED';
         eyebrowEl.textContent = 'CONGRATULATIONS';
         headingEl.textContent = 'NORMAL CLEAR!';
         headingEl.style.color = '#34d399';
-        reasonEl.textContent = `15분 대장정을 완주했습니다! 이제 장애물이 1.5배로 늘어나는 "고수" 단계에 도전하세요.`;
-        this.btnNextTier.textContent = '"고수" 단계로 도전하기 (장애물 1.5× · 1~50단계)';
+        reasonEl.textContent = 'You conquered all 50 stages! Step into PRO Tier with 1.5× obstacle density.';
+        this.btnNextTier.textContent = 'Enter PRO Tier (1.5× Obstacles · Stages 1–50)';
         this.btnNextTier.classList.remove('hidden');
-        retryBtn.textContent = '일반 다시 달리기';
+        retryBtn.textContent = 'Replay Normal';
       } else if (this.tierIndex === 1) {
-        ribbon.textContent = 'MASTER CLEAR · 달인 등급 해금';
+        ribbon.textContent = 'PRO TIER CLEARED · MASTER TIER UNLOCKED';
         eyebrowEl.textContent = 'UNSTOPPABLE RIDER';
-        headingEl.textContent = '고수 정복 완료!';
+        headingEl.textContent = 'PRO CLEAR!';
         headingEl.style.color = '#fde047';
-        reasonEl.textContent = `고수 50단계마저 돌파했습니다! 고수 대비 장애물 1.5배(총 2.25배)의 최종 "달인" 단계에 도전하세요.`;
-        this.btnNextTier.textContent = '"달인" 단계로 도전하기 (고수 대비 장애물 1.5×)';
+        reasonEl.textContent = 'You mastered PRO Stage 50! Face the ultimate MASTER Tier with 2.25× obstacle density.';
+        this.btnNextTier.textContent = 'Enter MASTER Tier (2.25× Obstacles · Stages 1–50)';
         this.btnNextTier.classList.remove('hidden');
-        retryBtn.textContent = '고수 다시 달리기';
+        retryBtn.textContent = 'Replay Pro';
       } else {
-        ribbon.textContent = 'GRAND MASTER · LEGEND';
+        ribbon.textContent = 'GRAND MASTER · TRUE LEGEND';
         eyebrowEl.textContent = 'ULTIMATE VICTORY';
-        headingEl.textContent = '달인 50단계 정복!';
+        headingEl.textContent = 'MASTER CLEAR!';
         headingEl.style.color = '#f472b6';
-        reasonEl.textContent = `일반·고수·달인 50단계를 모두 정복한 진정한 RUN 2 YOU 달인입니다!`;
+        reasonEl.textContent = 'You conquered NORMAL, PRO, and MASTER across all 50 stages. You own the skyline!';
         this.btnNextTier.classList.add('hidden');
-        retryBtn.textContent = '달인 다시 달리기';
+        retryBtn.textContent = 'Replay Master';
       }
     } else {
       this.btnNextTier.classList.add('hidden');
-      retryBtn.textContent = '다시 질주하기';
-      eyebrowEl.textContent = `${tier.badge} · ${this.formatTime(this.runTimeSeconds)}`;
+      retryBtn.textContent = 'Ride Again';
+      eyebrowEl.textContent = `${tier.badge} · TIME ${this.formatTime(this.runTimeSeconds)}`;
       headingEl.textContent = 'CRASHED';
       headingEl.style.color = '#fb7185';
 
       if (isNewBest) {
-        ribbon.textContent = 'NEW BEST RECORD';
+        ribbon.textContent = 'NEW PERSONAL BEST';
         ribbon.classList.remove('hidden');
       } else {
         ribbon.classList.add('hidden');
@@ -609,21 +628,21 @@ class Run2YouGame {
 
       if (obstacle) {
         if (obstacle.isTallOverhead) {
-          reasonEl.textContent = `초고층 공중 장애물과 충돌했습니다. 점프하지 않고 밑으로 달려 통과하세요.`;
+          reasonEl.textContent = `Hit ${obstacle.label}. Stay grounded and ride underneath towering sky gates!`;
         } else if (obstacle.isOverhead) {
-          reasonEl.textContent = `공중 장애물과 충돌했습니다. 밑으로 지나가거나 높게 점프해 뛰어넘으세요.`;
+          reasonEl.textContent = `Hit ${obstacle.label}. Slip smoothly underneath or hold Jump to vault cleanly over.`;
         } else {
-          reasonEl.textContent = `${obstacle.label}에 충돌했습니다. 프리즘 조각을 모으면 1회 방어 실드가 충전됩니다.`;
+          reasonEl.textContent = `Hit ${obstacle.label}. Hold Jump longer for wide clusters, or blast through with Pulse / Nova.`;
         }
       } else {
-        reasonEl.textContent = '장애물과 충돌했습니다.';
+        reasonEl.textContent = 'Collided with an obstacle.';
       }
     }
 
     document.getElementById('res-distance').textContent = `${this.currentMeters.toLocaleString()} m`;
     document.getElementById('res-best').textContent = `${this.bestMeters.toLocaleString()} m`;
     const kmh = Math.round(this.speedPx * 0.36);
-    document.getElementById('res-level').textContent = `LV.${this.level}/50 · ${kmh}km/h`;
+    document.getElementById('res-level').textContent = `LV.${String(this.level).padStart(2, '0')}/50 · ${kmh}km/h`;
     document.getElementById('res-destroyed').textContent = `${this.destroyedCount} · ×${this.maxCombo}`;
     this.syncTitleSelectors();
 
@@ -711,21 +730,29 @@ class Run2YouGame {
       const biomeChanged = theme.id !== this.currentBiomeId;
       this.currentBiomeId = theme.id;
       window.soundManager.playStageUp();
+
+      // Scenic micro-breather (tension & release!) on stage transitions so players catch rhythm & enjoy new biomes
+      const cameraX = this.bike.worldX - this.width * this.bike.screenXRatio;
+      const breatherTarget = cameraX + this.width + this.speedPx * 0.95;
+      if (this.nextObstacleWx < breatherTarget) {
+        this.nextObstacleWx = breatherTarget;
+      }
+
       this.showBanner(
         biomeChanged ? `NEW BIOME · ${tier.badge}` : `STAGE UP · ${tier.badge}`,
         `LEVEL ${String(this.level).padStart(2, '0')} / 50`,
         `${theme.sectorName} · ${theme.styleName}`,
         theme.mainColor,
-        1900
+        1850
       );
     }
 
     const targetSpeed = lvData.speedPx;
     this.speedPx += (targetSpeed - this.speedPx) * Math.min(1, dt * 2.5);
 
-    // 고속 주행 시 전방 시야 자동 확장 (LV.1: 0.22 -> LV.50: 0.155)
-    const speedRatio = Math.max(0, Math.min(1, (this.speedPx - 310) / 600));
-    const targetScreenRatio = 0.22 - speedRatio * 0.065;
+    // Dynamic forward camera lead: widens reaction horizon smoothly as speed climbs toward LV.50
+    const speedRatio = Math.max(0, Math.min(1, (this.speedPx - 300) / 585));
+    const targetScreenRatio = 0.22 - speedRatio * 0.075;
     this.bike.screenXRatio += (targetScreenRatio - this.bike.screenXRatio) * Math.min(1, dt * 3);
 
     window.soundManager.setMusicState(this.level, this.bike.isAirplaneMode());
@@ -741,7 +768,7 @@ class Run2YouGame {
         this.showBanner(
           'PERSONAL BEST BROKEN',
           'NEW RECORD!',
-          `이전 최고 기록 ${this.bestAtRunStart.toLocaleString()}m 돌파`,
+          `Surpassed previous best of ${this.bestAtRunStart.toLocaleString()}m`,
           '#fde047',
           2400
         );
@@ -750,19 +777,30 @@ class Run2YouGame {
   }
 
   spawnWorldEntities(cameraX) {
-    const spawnHorizon = cameraX + this.width + 320;
+    const spawnHorizon = cameraX + this.width + 360;
     const tier = this.getCurrentTier();
 
-    // 1. 장애물 스폰 (일반 1.0× -> 고수 1.5× -> 달인 2.25×)
+    // 1. Fair, rhythmic obstacle choreography (Normal 1.0x -> Pro 1.5x -> Master 2.25x)
     while (this.nextObstacleWx < spawnHorizon) {
       const specOrArray = this.pickObstacleSpecForLevel(this.level);
       const obs = new window.Obstacle(this.nextObstacleWx, specOrArray);
-      this.obstacles.push(obs);
 
-      // 지상 장애물 위에 매력적인 점프 궤적 프리즘 조각 아치 배치 (약 42% 확률)
-      if (!obs.isOverhead && Math.random() < 0.42) {
+      // Anti-impossible-trap guard:
+      // If previous obstacle required a jump (ground) and this one is a tall overhead (fatal mid-air),
+      // push it forward slightly so the player always has clean room to touch down first!
+      if (this.lastSpawnedWasGround && obs.isTallOverhead) {
+        const extraLandRoom = Math.round(this.speedPx * 0.34);
+        obs.worldX += extraLandRoom;
+        this.nextObstacleWx = obs.worldX;
+      }
+
+      this.obstacles.push(obs);
+      this.spawnCounter++;
+
+      // Guiding Prism Shard jump arcs over ground obstacles (~44% chance)
+      if (!obs.isOverhead && Math.random() < 0.44) {
         const count = obs.width > 100 ? 5 : 3;
-        const span = Math.max(obs.width + 24, 90);
+        const span = Math.max(obs.width + 24, 92);
         const startX = obs.worldX + obs.width * 0.5 - span * 0.5;
         for (let k = 0; k < count; k++) {
           const t = count === 1 ? 0.5 : k / (count - 1);
@@ -771,17 +809,35 @@ class Run2YouGame {
         }
       }
 
-      const levelTightness = Math.max(110, 290 - this.level * 3.4);
-      const normalBaseSpan = this.speedPx * 0.92 + obs.width + 210 + Math.random() * levelTightness;
+      // Rhythmic pacing wave: every 4th obstacle gives a crisp micro-recovery beat for exhilarating flow
+      const isRecoveryBeat = this.spawnCounter % 4 === 0;
+      const recoveryBonus = isRecoveryBeat ? this.speedPx * 0.28 : 0;
+
+      // Smooth tightness progression across all 50 levels (welcoming early, intense at LV.50)
+      const lvNorm = (this.level - 1) / 49;
+      const timeGapBase = 1.08 - lvNorm * 0.28; // 1.08s reaction cadence at LV.1 -> 0.80s at LV.50
+      const randomVariance = (0.14 + Math.random() * (0.42 - lvNorm * 0.16)) * this.speedPx;
+      const wideRecovery = obs.width >= 115 ? this.speedPx * 0.14 : 0;
+
+      const normalBaseSpan = this.speedPx * timeGapBase + obs.width + randomVariance + recoveryBonus + wideRecovery;
       const scaledSpan = normalBaseSpan / tier.obstacleMult;
-      const minPhysicalLandingGap = this.speedPx * 0.39 + obs.width + 46;
+
+      // Physical fairness guarantee scaled to speed-dilated jump airtime (playable even in Master 2.25x!)
+      const jumpTimeScale = 1 + Math.max(0, Math.min(1, (this.speedPx - 300) / 585)) * 0.28;
+      const minAirRecoverySec = 0.52 / jumpTimeScale;
+      const minPhysicalLandingGap = this.speedPx * minAirRecoverySec + obs.width + 52;
+
       this.nextObstacleWx += Math.max(minPhysicalLandingGap, scaledSpan);
+
+      this.lastSpawnedWasGround = !obs.isOverhead;
+      this.lastSpawnedWasTallOverhead = obs.isTallOverhead;
+      this.lastSpawnedWidth = obs.width;
     }
 
-    // 2. 언덕 구간 독립 프리즘 조각 라인 (리듬감 & 실드 충전 유도)
+    // 2. Standalone Prism Shard ribbons along hill crests
     while (this.nextShardClusterWx < spawnHorizon) {
       const hasObsNearby = this.obstacles.some(
-        (o) => Math.abs(o.worldX - this.nextShardClusterWx) < 120
+        (o) => this.nextShardClusterWx >= o.worldX - 100 && this.nextShardClusterWx <= o.worldX + o.width + 100
       );
       if (!hasObsNearby) {
         const count = 3 + Math.floor(Math.random() * 2);
@@ -795,13 +851,13 @@ class Run2YouGame {
       this.nextShardClusterWx += 620 + Math.random() * 440;
     }
 
-    // 3. 15분 코스 중 비행기 변신 아이템(7초 무적) 5회 랜덤 출현
+    // 3. 5 Random Hyper-Jet Relics (7s invincible flight) across the 15-minute run
     while (this.airplaneSpawnWxQueue.length > 0 && this.airplaneSpawnWxQueue[0] < spawnHorizon) {
       const airplaneWx = this.airplaneSpawnWxQueue.shift();
       this.items.push(new window.WeaponItem(airplaneWx, 'airplane', 50));
     }
 
-    // 4. 총알(+5) / 바주카(+1) 보급 오브 스폰 (전체 대비 10% 희귀 빈도)
+    // 4. Rare (~10% density) Pulse (+5) & Nova Bazooka (+1) Supply Orbs
     while (this.nextItemWx < spawnHorizon) {
       const itemType = Math.random() < 0.25 ? 'bazooka' : 'bullet';
       const overlappingObs = this.obstacles.find(
@@ -831,41 +887,49 @@ class Run2YouGame {
     }
   }
 
+  // Smoothly staged unlock & mix-up cadence from Stage 1 all the way through Stage 50
   pickObstacleSpecForLevel(level) {
-    if (level >= 2 && Math.random() < 0.24) {
-      const overheadPool = ['overhead_drone', 'overhead_saw'];
-      if (level >= 3) overheadPool.push('overhead_tall_laser');
-      if (level >= 6) overheadPool.push('overhead_tall_monolith');
+    // 1) Overhead hazards: unlock gently at LV.2 (low drones), tall laser gates at LV.5, sky monoliths at LV.12
+    const overheadChance = level < 2 ? 0 : Math.min(0.25, 0.14 + level * 0.004);
+    if (!this.lastSpawnedWasTallOverhead && Math.random() < overheadChance) {
+      const overheadPool = ['overhead_drone'];
+      if (level >= 5) overheadPool.push('overhead_tall_laser');
+      if (level >= 7) overheadPool.push('overhead_saw');
+      if (level >= 12) overheadPool.push('overhead_tall_monolith');
       return overheadPool[Math.floor(Math.random() * overheadPool.length)];
     }
 
+    // 2) Linked 2-piece & 3-piece ground clusters (ramp gradually with level)
     const clusterRoll = Math.random();
     const compactPool = ['short_spike', 'saw_blade'];
-    if (level >= 2) compactPool.push('laser_hurdle');
-    if (level >= 4) compactPool.push('medium_crate');
+    if (level >= 3) compactPool.push('laser_hurdle');
+    if (level >= 6) compactPool.push('medium_crate');
 
-    if (level >= 4 && clusterRoll < Math.min(0.22, 0.08 + level * 0.003)) {
-      const s1 = compactPool[Math.floor(Math.random() * Math.min(2, compactPool.length))];
-      const s2 = compactPool[Math.floor(Math.random() * Math.min(2, compactPool.length))];
-      const s3 = compactPool[Math.floor(Math.random() * Math.min(2, compactPool.length))];
+    // 3-piece linked clusters unlock at LV.9 and rise gently to 18%
+    if (level >= 9 && clusterRoll < Math.min(0.18, 0.05 + (level - 9) * 0.0035)) {
+      const s1 = compactPool[Math.floor(Math.random() * 2)];
+      const s2 = compactPool[Math.floor(Math.random() * 2)];
+      const s3 = compactPool[Math.floor(Math.random() * 2)];
       return [s1, s2, s3];
     }
 
-    if (level >= 2 && clusterRoll < Math.min(0.46, 0.22 + level * 0.005)) {
+    // 2-piece linked clusters unlock at LV.3 and rise gently to 38%
+    if (level >= 3 && clusterRoll < Math.min(0.38, 0.12 + (level - 3) * 0.006)) {
       const s1 = compactPool[Math.floor(Math.random() * compactPool.length)];
       const s2 = compactPool[Math.floor(Math.random() * compactPool.length)];
       return [s1, s2];
     }
 
+    // 3) Single ground obstacles — new shapes keep unlocking through Stage 26!
     const pool = ['short_spike', 'saw_blade'];
     if (level >= 2) pool.push('laser_hurdle');
     if (level >= 3) pool.push('medium_crate');
     if (level >= 5) pool.push('flame_geyser');
     if (level >= 7) pool.push('long_trench');
-    if (level >= 10) pool.push('crystal_cluster');
-    if (level >= 14) pool.push('tall_pylon');
-    if (level >= 18) pool.push('spider_mech');
-    if (level >= 24) pool.push('mega_fortress');
+    if (level >= 9) pool.push('crystal_cluster');
+    if (level >= 15) pool.push('tall_pylon');
+    if (level >= 20) pool.push('spider_mech');
+    if (level >= 26) pool.push('mega_fortress');
 
     if (Math.random() < 0.35 && pool.length >= 3) {
       const recentSlice = pool.slice(-3);
@@ -882,7 +946,6 @@ class Run2YouGame {
     const theme = lvData.theme;
     const tier = this.getCurrentTier();
 
-    // 최상단 초슬림 스테이지 진행 게이지
     const totalProgress = Math.min(100, ((this.level - 1 + lvData.levelProgress) / this.maxLevel) * 100);
     this.elStageProgressFill.style.width = `${totalProgress.toFixed(2)}%`;
 
@@ -897,7 +960,6 @@ class Run2YouGame {
     this.elBiome.textContent = theme.sectorName;
     this.elBiome.style.color = theme.mainColor;
 
-    // 비행기 무적 전용 바 전환
     if (this.bike.isAirplaneMode()) {
       this.elStagePill.classList.add('hidden');
       this.elAirHudBar.classList.remove('hidden');
@@ -909,7 +971,6 @@ class Run2YouGame {
       this.elAirHudBar.classList.add('hidden');
     }
 
-    // 콤보 필
     if (this.combo >= 2 && this.state === 'playing') {
       this.elComboPill.classList.remove('hidden');
       this.elComboVal.textContent = `×${this.combo}`;
@@ -917,7 +978,6 @@ class Run2YouGame {
       this.elComboPill.classList.add('hidden');
     }
 
-    // 실드 게이지
     if (this.bike.hasShield) {
       this.elShieldWrap.classList.add('ready');
       this.elShieldFill.style.width = '100%';
@@ -928,13 +988,11 @@ class Run2YouGame {
       this.elShieldText.textContent = `${Math.round(this.shieldCharge)}%`;
     }
 
-    // 무기 버튼 탄약 표시
     this.elPadBulletAmmo.textContent = this.bulletAmmo;
     this.elPadBazookaAmmo.textContent = this.bazookaAmmo;
     this.btnBullet.classList.toggle('disabled-pad', this.bulletAmmo <= 0);
     this.btnBazooka.classList.toggle('disabled-pad', this.bazookaAmmo <= 0);
 
-    // 원형 점프 충전 링 실시간 업데이트
     if (!this.bike.isGrounded && !this.bike.isAirplaneMode() && this.state === 'playing') {
       const ratio = this.bike.getJumpHoldRatio();
       const dashOffset = 283 - 283 * Math.max(0.15, ratio);
@@ -963,7 +1021,6 @@ class Run2YouGame {
       this.flashAlpha = Math.max(0, this.flashAlpha - dt * 1.4);
     }
 
-    // 히트스톱 (임팩트 프레임 프리즈)
     if (this.hitstopTimer > 0) {
       this.hitstopTimer -= dt;
       return;
@@ -1005,7 +1062,6 @@ class Run2YouGame {
 
     this.bike.update(dt, this.speedPx, this.road, this.height);
 
-    // 착지 시 사운드 + 스파크 피드백
     if (this.bike.justLanded) {
       window.soundManager.playLand();
       this.effects.spawnLandingSparks(this.bike.worldX, this.bike.y, this.bike.getSkin().primary);
@@ -1014,7 +1070,7 @@ class Run2YouGame {
     const cameraX = this.bike.worldX - this.width * this.bike.screenXRatio;
     this.spawnWorldEntities(cameraX);
 
-    // 1. 발사체 이동 및 장애물 명중 판정
+    // 1. Projectiles vs. Obstacles
     for (let i = this.projectiles.length - 1; i >= 0; i--) {
       const proj = this.projectiles[i];
       proj.update(dt, this.speedPx);
@@ -1077,13 +1133,13 @@ class Run2YouGame {
       sy: this.bike.y - 11
     };
 
-    // 2. 프리즘 조각 수집 판정 (콤보 + 실드 충전)
+    // 2. Prism Shard collection (+3.3% Shield)
     for (let i = this.shards.length - 1; i >= 0; i--) {
       const sh = this.shards[i];
       sh.update(dt);
       const { sx, sy } = sh.getScreenPos(cameraX, this.road, this.height);
       const dist = Math.hypot(bikeScreenPos.sx - sx, bikeScreenPos.sy - sy);
-      if (dist < (this.bike.isAirplaneMode() ? 64 : 32)) {
+      if (dist < (this.bike.isAirplaneMode() ? 64 : 33)) {
         this.addFlowAndShield(3.3, 1);
         window.soundManager.playShard(this.combo);
         this.effects.spawnExplosion(sh.worldX, sy, '#34d399', 6, false);
@@ -1093,7 +1149,7 @@ class Run2YouGame {
       if (sx < -60) this.shards.splice(i, 1);
     }
 
-    // 3. 무기 / 비행기 보급 오브 획득 판정
+    // 3. Weapon & Hyper-Jet Relic pickups
     for (let i = this.items.length - 1; i >= 0; i--) {
       const item = this.items[i];
       item.update(dt);
@@ -1107,7 +1163,7 @@ class Run2YouGame {
           this.hitstopTimer = 0.035;
           this.flashScreen('#fde047', 0.30);
           this.effects.spawnExplosion(item.worldX, sy, '#fde047', 28, true);
-          this.showBanner('HYPER JET MODE', '7초 무적 자동 비행', '모든 장애물을 돌파하며 초음속 질주!', '#fde047', 2400);
+          this.showBanner('HYPER JET MODE', '7s INVINCIBLE FLIGHT', 'Auto-piloting through all hazards at supersonic speed!', '#fde047', 2400);
         } else if (item.type === 'bazooka') {
           window.soundManager.playPickup('bazooka');
           this.bazookaAmmo += 1;
@@ -1125,7 +1181,7 @@ class Run2YouGame {
       if (sx < -100) this.items.splice(i, 1);
     }
 
-    // 4. 장애물 충돌, 에이지스 실드 방어, 비행기 격파, 클린 점프/슬립스트림 보너스 판정
+    // 4. Obstacle collision, Aegis Shield save, Hyper-Jet smash, & Style Flow bonuses
     for (let i = this.obstacles.length - 1; i >= 0; i--) {
       const obs = this.obstacles[i];
       obs.update(dt);
@@ -1142,7 +1198,6 @@ class Run2YouGame {
           continue;
         }
       } else if (obs.checkCollision(this.bike)) {
-        // 에이지스 실드가 활성화되어 있으면 1회 충돌을 극적으로 방어!
         if (this.bike.hasShield) {
           this.bike.hasShield = false;
           this.shieldCharge = 0;
@@ -1163,7 +1218,6 @@ class Run2YouGame {
         }
       }
 
-      // 깔끔한 회피/슬립스트림 콤보 보너스 부여
       if (!obs.scoredPass && this.bike.worldX > obs.worldX + obs.width + 6) {
         obs.scoredPass = true;
         if (obs.isOverhead && this.bike.isGrounded) {
@@ -1201,7 +1255,6 @@ class Run2YouGame {
       ctx.translate(dx, dy);
     }
 
-    // 1. 대기 바이옴, 패럴랙스 배경 & 루미너스 에너지 리본 도로
     this.road.render(
       ctx,
       cameraX,
@@ -1213,35 +1266,27 @@ class Run2YouGame {
       this.bike.isAirplaneMode()
     );
 
-    // 2. 프리즘 조각
     for (const sh of this.shards) {
       sh.render(ctx, cameraX, this.road, this.height);
     }
 
-    // 3. 무기 & 비행기 보급 오브
     for (const item of this.items) {
       item.render(ctx, cameraX, this.road, this.height);
     }
 
-    // 4. 장애물
     for (const obs of this.obstacles) {
       obs.render(ctx, cameraX, this.road, this.height);
     }
 
-    // 5. 발사체
     for (const proj of this.projectiles) {
       proj.render(ctx, cameraX, this.road, this.height);
     }
 
-    // 6. 주인공 바이크 & 라이더 (또는 하이퍼 제트 비행기)
     this.bike.render(ctx, cameraX, this.road, this.height);
-
-    // 7. 스파크, 파편, 충격파, 플로팅 텍스트 VFX
     this.effects.render(ctx, cameraX);
 
     ctx.restore();
 
-    // 8. 시네마틱 임팩트 스크린 플래시
     if (this.flashAlpha > 0.005) {
       ctx.save();
       ctx.fillStyle = this.flashColor;

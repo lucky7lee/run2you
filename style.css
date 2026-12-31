@@ -10,9 +10,9 @@
   --accent-coral: #fb7185;
   --accent-violet: #a78bfa;
   --text-primary: #f8fafc;
-  --text-secondary: rgba(226, 232, 240, 0.72);
-  --text-muted: rgba(148, 163, 184, 0.8);
-  --font-display: 'Outfit', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  --text-secondary: rgba(226, 232, 240, 0.74);
+  --text-muted: rgba(148, 163, 184, 0.82);
+  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -62,7 +62,7 @@ html, body {
   background: var(--bg-ink);
 }
 
-/* 세로 회전 잠금 대응 강제 가로 모드 */
+/* Forced landscape mode when smartphone rotation is locked */
 body.force-landscape #app-wrapper {
   position: fixed;
   top: 0;
@@ -80,7 +80,7 @@ body.force-landscape #app-wrapper {
   height: 100%;
 }
 
-/* 세로 모드 안내 오버레이 */
+/* Portrait Prompt Overlay */
 .portrait-overlay {
   display: none;
   position: fixed;
@@ -125,7 +125,7 @@ body.force-landscape #app-wrapper {
 }
 
 .portrait-card h2 {
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 800;
   margin-bottom: 8px;
   letter-spacing: -0.02em;
@@ -138,7 +138,7 @@ body.force-landscape #app-wrapper {
   margin-bottom: 22px;
 }
 
-/* 최상단 초슬림 스테이지 진행 게이지 */
+/* Ultra-slim Top Stage Progress Rail */
 .stage-progress-bar {
   position: absolute;
   top: 0;
@@ -158,7 +158,7 @@ body.force-landscape #app-wrapper {
   transition: width 0.15s linear;
 }
 
-/* 상단 미니멀 글래스 HUD */
+/* Minimal Glassmorphic Top HUD */
 .hud-top {
   position: absolute;
   top: 0;
@@ -168,7 +168,7 @@ body.force-landscape #app-wrapper {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   pointer-events: none;
   z-index: 25;
   transition: opacity 0.3s ease, transform 0.3s ease;
@@ -177,8 +177,9 @@ body.force-landscape #app-wrapper {
 .hud-left, .hud-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   pointer-events: auto;
+  flex-shrink: 0;
 }
 
 .hud-dist-card {
@@ -187,8 +188,8 @@ body.force-landscape #app-wrapper {
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--glass-border);
   border-radius: 14px;
-  padding: 6px 13px;
-  min-width: 112px;
+  padding: 6px 12px;
+  min-width: 104px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
@@ -198,6 +199,7 @@ body.force-landscape #app-wrapper {
   line-height: 1.05;
   color: #fff;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .dist-main .unit {
@@ -214,6 +216,7 @@ body.force-landscape #app-wrapper {
   font-size: 10px;
   color: var(--text-secondary);
   margin-top: 2px;
+  white-space: nowrap;
 }
 
 .best-tag {
@@ -241,6 +244,7 @@ body.force-landscape #app-wrapper {
   font-size: 12px;
   font-weight: 800;
   box-shadow: 0 4px 14px rgba(251, 191, 36, 0.2);
+  white-space: nowrap;
   animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -267,16 +271,17 @@ body.force-landscape #app-wrapper {
   border: 1px solid var(--glass-border);
   color: var(--accent-mint);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  white-space: nowrap;
 }
 
 .shield-meter.ready {
-  border-color: rgba(52, 211, 153, 0.75);
-  background: rgba(16, 185, 129, 0.2);
-  box-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+  border-color: rgba(52, 211, 153, 0.78);
+  background: rgba(16, 185, 129, 0.22);
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.38);
 }
 
 .shield-track {
-  width: 48px;
+  width: 46px;
   height: 5px;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.12);
@@ -296,22 +301,23 @@ body.force-landscape #app-wrapper {
   font-weight: 800;
   font-family: var(--font-mono);
   color: #fff;
-  min-width: 28px;
+  min-width: 26px;
 }
 
-/* 중앙 스테이지 필 */
+/* Center Stage Pill */
 .hud-center {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
+  min-width: 0;
 }
 
 .stage-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
+  padding: 6px 13px;
   border-radius: 99px;
   background: var(--glass-bg);
   backdrop-filter: blur(14px);
@@ -320,16 +326,18 @@ body.force-landscape #app-wrapper {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
   font-size: 12px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .tier-chip {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 800;
   padding: 2px 8px;
   border-radius: 99px;
   background: rgba(56, 189, 248, 0.2);
   color: var(--accent-cyan);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .stage-lv {
@@ -350,7 +358,7 @@ body.force-landscape #app-wrapper {
 .stage-biome {
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   color: var(--accent-cyan);
   text-transform: uppercase;
 }
@@ -361,7 +369,7 @@ body.force-landscape #app-wrapper {
   background: rgba(255, 255, 255, 0.18);
 }
 
-/* 비행기 무적 전용 바 */
+/* Hyper Jet Invincible Bar */
 .airplane-hud-bar {
   display: inline-flex;
   align-items: center;
@@ -371,16 +379,17 @@ body.force-landscape #app-wrapper {
   background: rgba(245, 158, 11, 0.2);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(251, 191, 36, 0.7);
+  border: 1px solid rgba(251, 191, 36, 0.72);
   color: #fef08a;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   box-shadow: 0 0 24px rgba(251, 191, 36, 0.3);
+  white-space: nowrap;
 }
 
 .air-track {
-  width: 84px;
+  width: 82px;
   height: 6px;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.16);
@@ -394,7 +403,7 @@ body.force-landscape #app-wrapper {
   border-radius: 99px;
 }
 
-/* 글래스 아이콘 버튼 */
+/* Glass Utility Buttons */
 .glass-icon-btn {
   width: 36px;
   height: 36px;
@@ -416,10 +425,10 @@ body.force-landscape #app-wrapper {
   background: rgba(255, 255, 255, 0.16);
 }
 
-/* 시네마틱 중앙 토스트 배너 */
+/* Cinematic Center Toast Banner */
 .center-banner {
   position: absolute;
-  top: 24%;
+  top: 23%;
   left: 50%;
   transform: translate(-50%, -50%);
   text-align: center;
@@ -433,6 +442,7 @@ body.force-landscape #app-wrapper {
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
   transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
 }
 
 .center-banner.hidden {
@@ -442,28 +452,30 @@ body.force-landscape #app-wrapper {
 }
 
 .banner-eyebrow {
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 800;
   letter-spacing: 0.22em;
   color: var(--accent-cyan);
   margin-bottom: 2px;
+  text-transform: uppercase;
 }
 
 .banner-title {
   font-size: 22px;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: #fff;
 }
 
 .banner-sub {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
   color: var(--text-secondary);
   margin-top: 2px;
 }
 
-/* 하단 양손 조각형 원형 터치 컨트롤러 */
+/* Sculpted Dual-Thumb Touch Controls */
 .touch-controls {
   position: absolute;
   bottom: 0;
@@ -625,7 +637,7 @@ body.force-landscape #app-wrapper {
 .bazooka-orb .ammo-pill { color: #f472b6; }
 
 /* =========================================================
-   시네마틱 타이틀 화면 (라이브 배경이 그대로 비치는 모던 레이아웃)
+   Cinematic Live-Canvas Title Screen
    ========================================================= */
 .title-screen {
   position: absolute;
@@ -635,7 +647,7 @@ body.force-landscape #app-wrapper {
   flex-direction: column;
   justify-content: space-between;
   padding: max(16px, env(safe-area-inset-top)) max(26px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(26px, env(safe-area-inset-left));
-  background: linear-gradient(180deg, rgba(7, 10, 22, 0.56) 0%, rgba(7, 10, 22, 0.14) 44%, rgba(7, 10, 22, 0.72) 100%);
+  background: linear-gradient(180deg, rgba(7, 10, 22, 0.54) 0%, rgba(7, 10, 22, 0.12) 44%, rgba(7, 10, 22, 0.74) 100%);
   transition: opacity 0.35s ease;
 }
 
@@ -660,6 +672,7 @@ body.force-landscape #app-wrapper {
   font-weight: 800;
   letter-spacing: 0.14em;
   color: var(--text-secondary);
+  white-space: nowrap;
 }
 
 .live-dot {
@@ -687,6 +700,7 @@ body.force-landscape #app-wrapper {
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(251, 191, 36, 0.42);
   font-size: 12px;
+  white-space: nowrap;
 }
 
 .rec-lbl {
@@ -702,7 +716,7 @@ body.force-landscape #app-wrapper {
 }
 
 .glass-text-btn {
-  padding: 7px 14px;
+  padding: 7px 15px;
   border-radius: 99px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(15, 23, 42, 0.62);
@@ -712,7 +726,9 @@ body.force-landscape #app-wrapper {
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.02em;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .glass-text-btn:active {
@@ -723,15 +739,15 @@ body.force-landscape #app-wrapper {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
 }
 
 .hero-left {
-  max-width: 56%;
+  max-width: 58%;
 }
 
 .hero-title {
-  font-size: clamp(34px, 6.2vw, 56px);
+  font-size: clamp(34px, 6.0vw, 56px);
   font-weight: 900;
   line-height: 0.96;
   letter-spacing: -0.02em;
@@ -819,12 +835,14 @@ body.force-landscape #app-wrapper {
   border-radius: 99px;
   padding: 5px 11px;
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
+  letter-spacing: 0.04em;
   color: var(--text-secondary);
   background: transparent;
   cursor: pointer;
   transition: all 0.16s ease;
+  white-space: nowrap;
 }
 
 .tier-btn.active {
@@ -842,13 +860,14 @@ body.force-landscape #app-wrapper {
   flex-direction: column;
   align-items: flex-end;
   gap: 9px;
+  flex-shrink: 0;
 }
 
 .btn-play-hero {
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  padding: 15px 28px 15px 32px;
+  padding: 15px 26px 15px 30px;
   border: none;
   border-radius: 99px;
   background: linear-gradient(135deg, #f8fafc 0%, #bae6fd 100%);
@@ -860,6 +879,7 @@ body.force-landscape #app-wrapper {
   cursor: pointer;
   box-shadow: 0 14px 40px rgba(56, 189, 248, 0.42), inset 0 1px 0 #fff;
   transition: transform 0.12s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
 }
 
 .btn-play-hero:active {
@@ -881,7 +901,7 @@ body.force-landscape #app-wrapper {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--text-secondary);
   background: rgba(9, 13, 28, 0.56);
   backdrop-filter: blur(10px);
@@ -889,6 +909,7 @@ body.force-landscape #app-wrapper {
   padding: 5px 12px;
   border-radius: 99px;
   border: 1px solid rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
 }
 
 .quick-legend strong {
@@ -901,7 +922,7 @@ body.force-landscape #app-wrapper {
 }
 
 /* =========================================================
-   모달 & 글래스 패널 공통
+   Glass Modals
    ========================================================= */
 .modal-overlay {
   position: absolute;
@@ -913,7 +934,7 @@ body.force-landscape #app-wrapper {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 14px;
+  padding: 12px;
 }
 
 .glass-modal {
@@ -938,7 +959,7 @@ body.force-landscape #app-wrapper {
 }
 
 .guide-modal-box {
-  width: min(620px, 95%);
+  width: min(640px, 95%);
   text-align: left;
 }
 
@@ -946,7 +967,7 @@ body.force-landscape #app-wrapper {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .modal-eyebrow {
@@ -956,6 +977,7 @@ body.force-landscape #app-wrapper {
   letter-spacing: 0.18em;
   color: var(--accent-cyan);
   margin-bottom: 3px;
+  text-transform: uppercase;
 }
 
 .modal-title {
@@ -966,15 +988,15 @@ body.force-landscape #app-wrapper {
 }
 
 .result-title {
-  font-size: 28px;
-  letter-spacing: 0.04em;
+  font-size: 27px;
+  letter-spacing: 0.05em;
 }
 
 .modal-sub {
   font-size: 12.5px;
   color: var(--text-secondary);
   margin-top: 4px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   line-height: 1.45;
 }
 
@@ -982,7 +1004,7 @@ body.force-landscape #app-wrapper {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .g-card {
@@ -999,7 +1021,7 @@ body.force-landscape #app-wrapper {
   letter-spacing: 0.12em;
   padding: 2px 8px;
   border-radius: 99px;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .g-badge.cyan { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
@@ -1017,7 +1039,7 @@ body.force-landscape #app-wrapper {
 .g-card p {
   font-size: 11px;
   color: var(--text-secondary);
-  line-height: 1.45;
+  line-height: 1.42;
 }
 
 .g-card b {
@@ -1033,22 +1055,62 @@ body.force-landscape #app-wrapper {
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 0.12em;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   box-shadow: 0 6px 20px rgba(251, 191, 36, 0.35);
+}
+
+/* Result Stage Progress Strip */
+.result-stage-bar {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.rsb-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.rsb-goal {
+  color: var(--accent-cyan);
+}
+
+.rsb-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.rsb-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6);
 }
 
 .result-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .res-box {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 14px;
-  padding: 10px 12px;
+  padding: 9px 12px;
 }
 
 .res-box.primary {
@@ -1065,11 +1127,12 @@ body.force-landscape #app-wrapper {
   display: block;
   font-size: 10px;
   color: var(--text-secondary);
-  margin-bottom: 3px;
+  margin-bottom: 2px;
+  letter-spacing: 0.02em;
 }
 
 .res-v {
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 800;
   color: #fff;
 }
@@ -1077,16 +1140,16 @@ body.force-landscape #app-wrapper {
 .res-box.primary .res-v { color: #7dd3fc; }
 .res-box.gold .res-v { color: #fde047; }
 
-/* 버튼 시스템 */
+/* Button System */
 .modal-btn-stack {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
 }
 
 .modal-btn-row {
   display: flex;
-  gap: 9px;
+  gap: 8px;
 }
 
 .flex-grow { flex: 1; }
@@ -1095,10 +1158,11 @@ body.force-landscape #app-wrapper {
 .btn-primary, .btn-ghost, .btn-danger-ghost, .btn-tier-up {
   border: none;
   border-radius: 14px;
-  padding: 12px 20px;
+  padding: 11px 20px;
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 800;
+  letter-spacing: 0.02em;
   cursor: pointer;
   transition: transform 0.1s ease, filter 0.15s ease;
 }
@@ -1128,12 +1192,12 @@ body.force-landscape #app-wrapper {
 .btn-tier-up {
   background: linear-gradient(135deg, #fde047 0%, #fb923c 50%, #f43f5e 100%);
   color: #090b16;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 900;
   box-shadow: 0 10px 30px rgba(251, 146, 60, 0.45);
 }
 
-/* 컴팩트 스마트폰 가로 화면 최적화 */
+/* Compact Smartphone Landscape Optimization (e.g., 844x390, 667x375) */
 @media screen and (max-height: 430px) {
   .jump-orb { width: 82px; height: 82px; }
   .bullet-orb { width: 78px; height: 78px; }
@@ -1141,26 +1205,29 @@ body.force-landscape #app-wrapper {
   .orb-label { font-size: 10px; }
   .orb-sub { font-size: 7.5px; }
   .dist-main { font-size: 18px; }
-  .hud-dist-card { padding: 5px 10px; min-width: 96px; }
-  .stage-pill { padding: 5px 11px; font-size: 11px; }
-  .btn-play-hero { padding: 12px 22px 12px 26px; font-size: 16px; }
+  .hud-dist-card { padding: 5px 10px; min-width: 92px; }
+  .stage-pill { padding: 5px 11px; font-size: 11px; gap: 6px; }
+  .btn-play-hero { padding: 12px 20px 12px 24px; font-size: 16px; gap: 11px; }
   .hero-tagline { margin-bottom: 10px; font-size: 12px; }
-  .glass-modal { padding: 14px 18px; border-radius: 20px; }
+  .glass-modal { padding: 13px 18px; border-radius: 20px; }
   .modal-header-row { margin-bottom: 8px; }
   .modal-title { font-size: 19px; }
-  .modal-sub { margin-bottom: 10px; font-size: 11.5px; }
+  .result-title { font-size: 21px; }
+  .modal-sub { margin-bottom: 8px; font-size: 11.5px; }
   .guide-modal-box { width: min(680px, 95%); }
   .guide-cards-grid { gap: 7px; margin-bottom: 10px; }
   .g-card { padding: 8px 10px; border-radius: 12px; }
   .g-badge { margin-bottom: 3px; font-size: 8.5px; }
   .g-card strong { font-size: 12px; margin-bottom: 2px; }
   .g-card p { font-size: 10.5px; line-height: 1.35; }
-  .btn-primary, .btn-ghost, .btn-danger-ghost, .btn-tier-up { padding: 9px 16px; font-size: 13px; border-radius: 12px; }
-  .result-grid { gap: 6px; margin-bottom: 10px; }
-  .res-box { padding: 7px 10px; }
-  .res-v { font-size: 15px; }
+  .btn-primary, .btn-ghost, .btn-danger-ghost, .btn-tier-up { padding: 9px 15px; font-size: 13px; border-radius: 12px; }
+  .result-stage-bar { padding: 6px 10px; margin-bottom: 7px; }
+  .result-grid { gap: 6px; margin-bottom: 9px; }
+  .res-box { padding: 6px 10px; }
+  .res-v { font-size: 14.5px; }
 }
 
-@media screen and (max-width: 640px) {
+@media screen and (max-width: 700px) {
   .hide-xs { display: none; }
+  .quick-legend { font-size: 9.5px; padding: 4px 10px; }
 }

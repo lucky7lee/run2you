@@ -1,7 +1,7 @@
 {
   "name": "RUN 2 YOU · Overdrive",
   "short_name": "RUN 2 YOU",
-  "description": "스마트폰 전용 하이퍼 스타일리시 바이크 액션 러너",
+  "description": "High-speed neon horizon bike action runner built for mobile landscape play.",
   "start_url": "./index.html",
   "display": "fullscreen",
   "orientation": "landscape",

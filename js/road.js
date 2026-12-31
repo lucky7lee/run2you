@@ -1,10 +1,10 @@
-// 50단계(15분 완주) 다이내믹 지형 + 8개 감성 대기 바이옴 · 다층 패럴랙스 · 루미너스 에너지 리본 도로 모듈
+// 50-Stage (15-min full run) dynamic terrain + 8 atmospheric biomes + parallax skyline & luminous energy-ribbon road
 
 const ROAD_THEMES = [
   {
     id: 0,
     sectorName: 'SUNSET COAST',
-    styleName: '선셋 하이웨이',
+    styleName: 'Sunset Highway',
     skyTop: '#0d1333',
     skyMid: '#3b1e54',
     skyBot: '#f06a6c',
@@ -19,15 +19,15 @@ const ROAD_THEMES = [
     celestial: 'sun',
     underStyle: 'cables',
     profile: 'high_hills',
-    amp1: 44,
+    amp1: 42,
     freq1: 0.0021,
-    amp2: 22,
+    amp2: 20,
     freq2: 0.0050
   },
   {
     id: 1,
     sectorName: 'AURORA PASSAGE',
-    styleName: '오로라 대언덕',
+    styleName: 'Aurora Ridge',
     skyTop: '#050e20',
     skyMid: '#0c2d48',
     skyBot: '#1d7874',
@@ -42,15 +42,15 @@ const ROAD_THEMES = [
     celestial: 'aurora',
     underStyle: 'truss',
     profile: 'mega_peaks',
-    amp1: 76,
+    amp1: 74,
     freq1: 0.0019,
-    amp2: 30,
+    amp2: 28,
     freq2: 0.0047
   },
   {
     id: 2,
     sectorName: 'VELVET SKYLINE',
-    styleName: '벨벳 고원 궤도',
+    styleName: 'Velvet Terraces',
     skyTop: '#100926',
     skyMid: '#37195e',
     skyBot: '#d95b8f',
@@ -65,15 +65,15 @@ const ROAD_THEMES = [
     celestial: 'moon',
     underStyle: 'pillars',
     profile: 'steep_terrace',
-    amp1: 68,
+    amp1: 66,
     freq1: 0.0018,
-    amp2: 26,
+    amp2: 24,
     freq2: 0.0054
   },
   {
     id: 3,
     sectorName: 'SOLAR CANYON',
-    styleName: '솔라 이중 능선',
+    styleName: 'Twin Crest Canyon',
     skyTop: '#170a1c',
     skyMid: '#5c2038',
     skyBot: '#f59e0b',
@@ -88,15 +88,15 @@ const ROAD_THEMES = [
     celestial: 'sun',
     underStyle: 'pulse',
     profile: 'double_crest',
-    amp1: 74,
+    amp1: 72,
     freq1: 0.0021,
-    amp2: 34,
+    amp2: 32,
     freq2: 0.0061
   },
   {
     id: 4,
     sectorName: 'STARLIGHT FJORD',
-    styleName: '스타라이트 코스터',
+    styleName: 'Starlight Coaster',
     skyTop: '#04091a',
     skyMid: '#102752',
     skyBot: '#38bdf8',
@@ -111,15 +111,15 @@ const ROAD_THEMES = [
     celestial: 'moon',
     underStyle: 'cables',
     profile: 'coaster',
-    amp1: 84,
+    amp1: 82,
     freq1: 0.0023,
-    amp2: 36,
+    amp2: 34,
     freq2: 0.0066
   },
   {
     id: 5,
     sectorName: 'SAKURA DUSK',
-    styleName: '사쿠라 타이탄 능선',
+    styleName: 'Sakura Titan Peaks',
     skyTop: '#140c29',
     skyMid: '#46215c',
     skyBot: '#f472b6',
@@ -134,15 +134,15 @@ const ROAD_THEMES = [
     celestial: 'sun',
     underStyle: 'truss',
     profile: 'mega_peaks',
-    amp1: 90,
+    amp1: 88,
     freq1: 0.0017,
-    amp2: 34,
+    amp2: 32,
     freq2: 0.0050
   },
   {
     id: 6,
     sectorName: 'EMERALD CITADEL',
-    styleName: '에메랄드 퀀텀 단차',
+    styleName: 'Quantum Terraces',
     skyTop: '#05141e',
     skyMid: '#0f3d47',
     skyBot: '#2dd4bf',
@@ -157,15 +157,15 @@ const ROAD_THEMES = [
     celestial: 'aurora',
     underStyle: 'pillars',
     profile: 'steep_terrace',
-    amp1: 78,
+    amp1: 76,
     freq1: 0.0020,
-    amp2: 30,
+    amp2: 28,
     freq2: 0.0058
   },
   {
     id: 7,
     sectorName: 'OVERDRIVE ZENITH',
-    styleName: '오버드라이브 제니스',
+    styleName: 'Hyper Zenith Run',
     skyTop: '#070618',
     skyMid: '#27125c',
     skyBot: '#38bdf8',
@@ -180,9 +180,9 @@ const ROAD_THEMES = [
     celestial: 'aurora',
     underStyle: 'pulse',
     profile: 'coaster',
-    amp1: 92,
+    amp1: 90,
     freq1: 0.0023,
-    amp2: 40,
+    amp2: 38,
     freq2: 0.0072
   }
 ];
@@ -215,7 +215,7 @@ class NeonRoad {
     this.buildLevelTable();
   }
 
-  // 1~50단계(단계당 18초 = 정확히 15분 완주) 속도 & 길이 테이블
+  // 50 stages x 18s = exact 15-minute run with smooth, exhilarating runner speed progression
   buildLevelTable() {
     this.maxLevel = 50;
     this.secondsPerLevel = 18;
@@ -226,8 +226,13 @@ class NeonRoad {
 
     for (let lv = 1; lv <= this.maxLevel; lv++) {
       const progress = (lv - 1) / (this.maxLevel - 1);
-      // LV.1: 310 px/s (112 km/h) -> LV.10: 492 px/s (177 km/h) -> LV.25: 674 px/s (243 km/h) -> LV.50: 910 px/s (328 km/h)
-      const speedPx = Math.round(310 + Math.pow(progress, 0.70) * 600);
+      // Optimal runner velocity curve:
+      // LV.01: 300 px/s (108 km/h) - welcoming & smooth hook
+      // LV.05: 396 px/s (143 km/h) - crisp arcade rhythm
+      // LV.10: 473 px/s (170 km/h) - noticeably fast & thrilling
+      // LV.25: 650 px/s (234 km/h) - high-speed mastery
+      // LV.50: 885 px/s (319 km/h) - blistering apex challenge (humanly beatable!)
+      const speedPx = Math.round(300 + Math.pow(progress, 0.72) * 585);
       const spanPx = speedPx * this.secondsPerLevel;
       const spanMeters = Math.round(spanPx / 28);
 
@@ -236,7 +241,7 @@ class NeonRoad {
       const startMeters = cumulativeMeters;
       const endMeters = cumulativeMeters + spanMeters;
 
-      // 2레벨마다 새로운 감성 바이옴으로 전환되어 풍경이 꾸준히 진화
+      // Fresh biome shift every 2 stages to keep visual momentum exciting
       const theme = ROAD_THEMES[Math.floor((lv - 1) / 2) % ROAD_THEMES.length];
 
       this.levels.push({

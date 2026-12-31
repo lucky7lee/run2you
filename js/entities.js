@@ -138,29 +138,29 @@ class NeonBike {
 
   requestJump() {
     if (this.isAirplaneMode()) return;
-    this.jumpBufferTimer = 0.13;
+    this.jumpBufferTimer = 0.14;
     this.isHoldingJump = true;
   }
 
   releaseJump() {
     if (this.isHoldingJump) {
       this.isHoldingJump = false;
-      if (!this.isGrounded && !this.isAirplaneMode() && this.vy > 105) {
-        this.vy *= 0.42;
+      // Snappy release cut: crisp short hop (~42px peak) cleanly clears spikes & saws
+      if (!this.isGrounded && !this.isAirplaneMode() && this.vy > 110) {
+        this.vy *= 0.50;
       }
     }
   }
 
   executeJump(road, canvasHeight) {
     const roadAngle = road.getRoadAngle(this.worldX, canvasHeight);
-    const slopeBonus = roadAngle < 0 ? Math.abs(roadAngle) * 70 : 0;
-    this.vy = 432 + slopeBonus;
+    const slopeBonus = roadAngle < 0 ? Math.abs(roadAngle) * 68 : 0;
+    this.vy = 450 + slopeBonus;
     this.airHeight = 1;
     this.isGrounded = false;
     this.jumpHoldTime = 0;
     this.coyoteTimer = 0;
     this.jumpBufferTimer = 0;
-    // 도약 시 살짝 위로 뻗는 탄성
     this.squashY = 1.15;
     this.squashVel = 0;
     window.soundManager.playJump(false);
@@ -207,7 +207,7 @@ class NeonBike {
       }
     } else {
       if (this.isGrounded) {
-        this.coyoteTimer = 0.09;
+        this.coyoteTimer = 0.10;
       } else if (this.coyoteTimer > 0) {
         this.coyoteTimer -= dt;
       }
@@ -217,18 +217,22 @@ class NeonBike {
       }
 
       if (!this.isGrounded) {
+        // Speed-scaled vertical time dilation: keeps exact jump height while making high-speed arcs tighter & snappier
+        const speedNorm = Math.max(0, Math.min(1, (speedPx - 300) / 585));
+        const vDt = dt * (1 + speedNorm * 0.28);
+
         if (this.isHoldingJump && this.jumpHoldTime < this.maxJumpHoldTime && this.vy > 0) {
           const prevHold = this.jumpHoldTime;
-          this.jumpHoldTime += dt;
-          this.vy += 1180 * dt;
+          this.jumpHoldTime += vDt;
+          this.vy += 1160 * vDt;
           if (prevHold < 0.13 && this.jumpHoldTime >= 0.13) {
             window.soundManager.playJump(true);
           }
         }
 
-        const gravity = this.vy > 0 ? 1540 : 1880;
-        this.vy -= gravity * dt;
-        this.airHeight += this.vy * dt;
+        const gravity = this.vy > 0 ? 1520 : 1900;
+        this.vy -= gravity * vDt;
+        this.airHeight += this.vy * vDt;
 
         if (this.airHeight <= 0) {
           this.airHeight = 0;
@@ -689,29 +693,29 @@ class NeonBike {
   }
 }
 
-// 지상 장애물 10종 + 공중 장애물 4종 (낮은 공중 2종 + 초고층 공중 2종, 머리 닿지 않는 40px 넉넉한 통로 확보)
+// 10 Ground Obstacles + 4 Overhead Obstacles (2 Low pass/vault + 2 Tall underpass-only, 40px headroom clearance)
 const OBSTACLE_TYPES = {
   short_spike: {
     key: 'short_spike',
-    label: '프리미티브 스파이크',
+    label: 'Plasma Spikes',
     width: 38,
-    height: 30,
+    height: 29,
     color: '#fb7185',
     core: '#f43f5e',
     isOverhead: false
   },
   saw_blade: {
     key: 'saw_blade',
-    label: '플라즈마 톱날',
+    label: 'Rotary Saw',
     width: 42,
-    height: 34,
+    height: 32,
     color: '#fb923c',
     core: '#f43f5e',
     isOverhead: false
   },
   laser_hurdle: {
     key: 'laser_hurdle',
-    label: '에너지 레이저 허들',
+    label: 'Laser Hurdle',
     width: 58,
     height: 35,
     color: '#f43f5e',
@@ -720,7 +724,7 @@ const OBSTACLE_TYPES = {
   },
   medium_crate: {
     key: 'medium_crate',
-    label: '옵시디언 바리케이드',
+    label: 'Obsidian Barricade',
     width: 68,
     height: 34,
     color: '#fb7185',
@@ -729,7 +733,7 @@ const OBSTACLE_TYPES = {
   },
   flame_geyser: {
     key: 'flame_geyser',
-    label: '써멀 플라즈마 분출기',
+    label: 'Thermal Vent',
     width: 76,
     height: 38,
     color: '#fb923c',
@@ -738,7 +742,7 @@ const OBSTACLE_TYPES = {
   },
   long_trench: {
     key: 'long_trench',
-    label: '에너지 스파이크 지대',
+    label: 'Spike Trench',
     width: 126,
     height: 30,
     color: '#f43f5e',
@@ -747,7 +751,7 @@ const OBSTACLE_TYPES = {
   },
   crystal_cluster: {
     key: 'crystal_cluster',
-    label: '크림슨 크리스탈 군집',
+    label: 'Crimson Crystals',
     width: 134,
     height: 36,
     color: '#f43f5e',
@@ -756,7 +760,7 @@ const OBSTACLE_TYPES = {
   },
   tall_pylon: {
     key: 'tall_pylon',
-    label: '아크 테슬라 코일',
+    label: 'Arc Tesla Coil',
     width: 46,
     height: 52,
     color: '#fb7185',
@@ -765,7 +769,7 @@ const OBSTACLE_TYPES = {
   },
   spider_mech: {
     key: 'spider_mech',
-    label: '센트리 메카 포탑',
+    label: 'Sentry Turret',
     width: 94,
     height: 42,
     color: '#fb923c',
@@ -774,7 +778,7 @@ const OBSTACLE_TYPES = {
   },
   mega_fortress: {
     key: 'mega_fortress',
-    label: '헤비 옵시디언 성벽',
+    label: 'Obsidian Fortress',
     width: 160,
     height: 40,
     color: '#f43f5e',
@@ -782,10 +786,10 @@ const OBSTACLE_TYPES = {
     isOverhead: false
   },
 
-  // 땅 위(허공) 공중 장애물 — bottomClearance 40px로 바이크 주행 시 머리에 절대 닿지 않음!
+  // Overhead Hazards — 40px headroom clearance so grounded riders never clip their helmet
   overhead_drone: {
     key: 'overhead_drone',
-    label: '낮은 호버 드론',
+    label: 'Hover Drone',
     width: 52,
     height: 22,
     bottomClearance: 40,
@@ -796,7 +800,7 @@ const OBSTACLE_TYPES = {
   },
   overhead_saw: {
     key: 'overhead_saw',
-    label: '낮은 공중 톱날',
+    label: 'Aerial Twin-Saw',
     width: 56,
     height: 23,
     bottomClearance: 40,
@@ -807,7 +811,7 @@ const OBSTACLE_TYPES = {
   },
   overhead_tall_laser: {
     key: 'overhead_tall_laser',
-    label: '초고층 레이저 게이트',
+    label: 'Orbital Laser Gate',
     width: 62,
     height: 170,
     bottomClearance: 40,
@@ -818,7 +822,7 @@ const OBSTACLE_TYPES = {
   },
   overhead_tall_monolith: {
     key: 'overhead_tall_monolith',
-    label: '초고층 공중 모놀리스',
+    label: 'Sky Monolith',
     width: 74,
     height: 176,
     bottomClearance: 40,

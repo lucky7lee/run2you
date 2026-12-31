@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -11,11 +11,11 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Noto+Sans+KR:wght@400;600;700;900&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- 세로 모드 회전 안내 오버레이 -->
+  <!-- Portrait Orientation Prompt -->
   <div id="portrait-overlay" class="portrait-overlay">
     <div class="portrait-card">
       <div class="rotate-graphic" aria-hidden="true">
@@ -26,26 +26,26 @@
           <path d="M47 45l-3.5 5.5 6.2.4" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </div>
-      <h2>가로 화면으로 즐겨보세요</h2>
-      <p>RUN 2 YOU는 스마트폰 가로 화면에서 최고의 속도감과 조작감을 발휘합니다.</p>
+      <h2>Rotate to Landscape</h2>
+      <p>RUN 2 YOU is crafted exclusively for mobile landscape speed and precision controls.</p>
       <button id="btn-force-landscape" class="btn-primary btn-full" type="button">
-        화면 회전 잠금이라면 · 강제 가로 실행
+        Rotation Locked? Force Landscape
       </button>
     </div>
   </div>
 
-  <!-- 메인 앱 래퍼 -->
+  <!-- Main App Wrapper -->
   <div id="app-wrapper">
     <canvas id="game-canvas"></canvas>
 
-    <!-- 최상단 초슬림 스테이지 진행 게이지 -->
+    <!-- Ultra-slim Top Stage Progress Rail -->
     <div id="stage-progress-bar" class="stage-progress-bar">
       <div id="stage-progress-fill" class="stage-progress-fill"></div>
     </div>
 
-    <!-- 상단 미니멀 글래스 HUD (플레이 중에만 선명하게 표시) -->
+    <!-- Minimal Glassmorphic In-Game HUD -->
     <header id="hud-top" class="hud-top is-hidden">
-      <!-- 좌측: 주행 거리 + 최고 기록 + 콤보/실드 -->
+      <!-- Left: Distance + Personal Best + Flow Combo / Shield -->
       <div class="hud-left">
         <div class="hud-dist-card">
           <div class="dist-main">
@@ -57,13 +57,12 @@
           </div>
         </div>
 
-        <!-- 콤보 & 오버드라이브 실드 상태 -->
         <div class="hud-flow-stack">
           <div id="hud-combo-pill" class="combo-pill hidden">
             <span id="hud-combo-val" class="mono-num">×2</span>
             <span class="combo-label">FLOW</span>
           </div>
-          <div id="hud-shield-wrap" class="shield-meter" title="프리즘 조각을 모아 1회 충돌 방어 실드 충전">
+          <div id="hud-shield-wrap" class="shield-meter" title="Collect Prism Shards and chain moves to charge a 1-hit Aegis Shield">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" class="shield-ico">
               <path d="M12 2.5L4.5 5.8v5.5c0 4.9 3.2 9.2 7.5 10.2 4.3-1 7.5-5.3 7.5-10.2V5.8L12 2.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
             </svg>
@@ -75,18 +74,17 @@
         </div>
       </div>
 
-      <!-- 중앙: 스테이지 · 속도 · 바이옴 / 비행기 무적 바 -->
+      <!-- Center: Tier · Stage · Speed · Biome / Hyper Jet Timer -->
       <div class="hud-center">
         <div id="hud-stage-pill" class="stage-pill">
-          <span id="hud-tier-tag" class="tier-chip">일반</span>
+          <span id="hud-tier-tag" class="tier-chip">NORMAL</span>
           <span id="hud-level" class="stage-lv mono-num">LV.01<small>/50</small></span>
           <span class="pill-divider"></span>
-          <span id="hud-speed" class="stage-speed mono-num">112 <small>km/h</small></span>
+          <span id="hud-speed" class="stage-speed mono-num">108 <small>km/h</small></span>
           <span class="pill-divider hide-xs"></span>
           <span id="hud-biome" class="stage-biome hide-xs">SUNSET COAST</span>
         </div>
 
-        <!-- 비행기 무적 모드 전용 게이지 -->
         <div id="airplane-hud-bar" class="airplane-hud-bar hidden">
           <span class="air-label">HYPER JET INVINCIBLE</span>
           <div class="air-track"><div id="airplane-hud-fill" class="air-fill"></div></div>
@@ -94,14 +92,14 @@
         </div>
       </div>
 
-      <!-- 우측: 유틸리티 아이콘 버튼 -->
+      <!-- Right: Utility Controls -->
       <div class="hud-right">
-        <button id="btn-swap-hand" class="glass-icon-btn" type="button" title="좌우 컨트롤 위치 전환" aria-label="좌우 전환">
+        <button id="btn-swap-hand" class="glass-icon-btn" type="button" title="Swap Left/Right Controls" aria-label="Swap Controls">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none">
             <path d="M7 16l-4-4 4-4M17 8l4 4-4 4M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
-        <button id="btn-music" class="glass-icon-btn" type="button" title="배경음악 켜기/끄기" aria-label="배경음악">
+        <button id="btn-music" class="glass-icon-btn" type="button" title="Toggle Music" aria-label="Toggle Music">
           <svg id="ico-music-on" viewBox="0 0 24 24" width="17" height="17" fill="none">
             <path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="2"/>
@@ -112,7 +110,7 @@
             <path d="M3 3l18 18" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
         </button>
-        <button id="btn-sound" class="glass-icon-btn" type="button" title="효과음 켜기/끄기" aria-label="효과음">
+        <button id="btn-sound" class="glass-icon-btn" type="button" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
           <svg id="ico-sfx-on" viewBox="0 0 24 24" width="17" height="17" fill="none">
             <path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
             <path d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -122,7 +120,7 @@
             <path d="M22 9l-6 6M16 9l6 6" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
         </button>
-        <button id="btn-pause" class="glass-icon-btn" type="button" title="일시정지" aria-label="일시정지">
+        <button id="btn-pause" class="glass-icon-btn" type="button" title="Pause" aria-label="Pause Game">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none">
             <rect x="6" y="4" width="4" height="16" rx="1.5" fill="currentColor"/>
             <rect x="14" y="4" width="4" height="16" rx="1.5" fill="currentColor"/>
@@ -131,18 +129,17 @@
       </div>
     </header>
 
-    <!-- 중앙 플로팅 시네마틱 토스트 배너 -->
+    <!-- Cinematic Center Toast Banner -->
     <div id="center-banner" class="center-banner hidden">
       <div id="banner-eyebrow" class="banner-eyebrow">STAGE UP</div>
       <div id="banner-title" class="banner-title">LEVEL 02</div>
       <div id="banner-sub" class="banner-sub">AURORA PASSAGE</div>
     </div>
 
-    <!-- 스마트폰 전용 조각형 양손 엄지 컨트롤러 -->
+    <!-- Sculpted Dual-Thumb Mobile Controls -->
     <div id="touch-controls" class="touch-controls is-hidden">
-      <!-- 점프 패드 (짧게 탭 = 짧은 점프 / 길게 홀드 = 긴 점프 + 원형 충전 링) -->
       <div class="control-cluster jump-cluster" id="ctrl-jump-side">
-        <button id="btn-jump" class="action-orb jump-orb" type="button" aria-label="점프">
+        <button id="btn-jump" class="action-orb jump-orb" type="button" aria-label="Jump">
           <svg class="charge-ring-svg" viewBox="0 0 100 100">
             <circle class="charge-ring-bg" cx="50" cy="50" r="45" />
             <circle id="jump-ring-fill" class="charge-ring-fg" cx="50" cy="50" r="45" />
@@ -157,9 +154,8 @@
         </button>
       </div>
 
-      <!-- 무기 패드 (총알 3발 파괴 / 바주카 1발 즉시 파괴) -->
       <div class="control-cluster weapon-cluster" id="ctrl-weapon-side">
-        <button id="btn-bazooka" class="action-orb bazooka-orb" type="button" aria-label="바주카포 발사">
+        <button id="btn-bazooka" class="action-orb bazooka-orb" type="button" aria-label="Fire Nova Bazooka">
           <span id="pad-bazooka-ammo" class="ammo-pill mono-num">1</span>
           <span class="orb-icon">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
@@ -171,7 +167,7 @@
           <span class="orb-sub">1-SHOT</span>
         </button>
 
-        <button id="btn-bullet" class="action-orb bullet-orb" type="button" aria-label="총알 발사">
+        <button id="btn-bullet" class="action-orb bullet-orb" type="button" aria-label="Fire Pulse Round">
           <span id="pad-bullet-ammo" class="ammo-pill mono-num">9</span>
           <span class="orb-icon">
             <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
@@ -179,12 +175,12 @@
             </svg>
           </span>
           <span class="orb-label">PULSE</span>
-          <span class="orb-sub">×3 HIT</span>
+          <span class="orb-sub">3-HIT</span>
         </button>
       </div>
     </div>
 
-    <!-- 시네마틱 타이틀 화면 (라이브 주행 배경 위에 세련되게 떠 있는 오버레이) -->
+    <!-- Cinematic Live-Canvas Title Screen -->
     <div id="start-modal" class="title-screen">
       <div class="title-topbar">
         <div class="brand-chip">
@@ -196,33 +192,32 @@
             <span class="rec-lbl">BEST</span>
             <strong id="start-best-score" class="mono-num">0 m</strong>
           </div>
-          <button id="btn-open-guide" class="glass-text-btn" type="button">조작 가이드</button>
+          <button id="btn-open-guide" class="glass-text-btn" type="button">How to Play</button>
         </div>
       </div>
 
       <div class="title-hero">
         <div class="hero-left">
           <h1 class="hero-title">RUN <span class="accent-num">2</span> YOU</h1>
-          <p class="hero-tagline">빛의 능선을 가르는 하이퍼 스타일리시 바이크 러너</p>
+          <p class="hero-tagline">Carve the luminous skyline at hyper-speed across 50 evolving stages.</p>
 
-          <!-- 바이크 스킨 & 등급 선택 바 -->
           <div class="selector-row">
             <div class="selector-block">
               <span class="selector-label">BIKE STYLE</span>
               <div id="skin-picker" class="skin-picker">
-                <button class="skin-dot active" data-skin="0" style="--dot:#38bdf8;--dot2:#f472b6;" title="Cyber Nova" type="button"></button>
-                <button class="skin-dot" data-skin="1" style="--dot:#fb923c;--dot2:#f43f5e;" title="Solar Flare" type="button"></button>
-                <button class="skin-dot" data-skin="2" style="--dot:#34d399;--dot2:#22d3ee;" title="Aurora Mint" type="button"></button>
-                <button class="skin-dot" data-skin="3" style="--dot:#fbbf24;--dot2:#fef08a;" title="Royal Gold" type="button"></button>
+                <button class="skin-dot active" data-skin="0" style="--dot:#38bdf8;--dot2:#f472b6;" title="Cyber Nova" aria-label="Cyber Nova Skin" type="button"></button>
+                <button class="skin-dot" data-skin="1" style="--dot:#fb923c;--dot2:#f43f5e;" title="Solar Flare" aria-label="Solar Flare Skin" type="button"></button>
+                <button class="skin-dot" data-skin="2" style="--dot:#34d399;--dot2:#22d3ee;" title="Aurora Mint" aria-label="Aurora Mint Skin" type="button"></button>
+                <button class="skin-dot" data-skin="3" style="--dot:#fbbf24;--dot2:#fef08a;" title="Royal Gold" aria-label="Royal Gold Skin" type="button"></button>
               </div>
             </div>
 
             <div class="selector-block">
               <span class="selector-label">DIFFICULTY TIER</span>
               <div id="tier-picker" class="tier-picker">
-                <button class="tier-btn active" data-tier="0" type="button">일반</button>
-                <button class="tier-btn locked" data-tier="1" type="button">고수 1.5×</button>
-                <button class="tier-btn locked" data-tier="2" type="button">달인 2.25×</button>
+                <button class="tier-btn active" data-tier="0" type="button">NORMAL</button>
+                <button class="tier-btn locked" data-tier="1" type="button">PRO 1.5×</button>
+                <button class="tier-btn locked" data-tier="2" type="button">MASTER 2.25×</button>
               </div>
             </div>
           </div>
@@ -238,25 +233,25 @@
             </span>
           </button>
           <div class="quick-legend">
-            <span><strong>탭/홀드</strong> 단·장거리 점프</span>
+            <span><strong>TAP / HOLD</strong> Jump</span>
             <span class="dot-sep">·</span>
-            <span><strong>총알 3발</strong> / <strong>노바 1발</strong> 파괴</span>
+            <span><strong>PULSE</strong> 3-Hit / <strong>NOVA</strong> 1-Shot</span>
             <span class="dot-sep">·</span>
-            <span><strong>프리즘</strong> 실드 충전</span>
+            <span><strong>PRISMS</strong> Shield</span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 깔끔한 조작 가이드 시트 -->
+    <!-- Clean How to Play Modal -->
     <div id="guide-modal" class="modal-overlay hidden">
       <div class="glass-modal guide-modal-box">
         <div class="modal-header-row">
           <div>
             <span class="modal-eyebrow">HOW TO RIDE</span>
-            <h2 class="modal-title">플레이 가이드</h2>
+            <h2 class="modal-title">Rider Controls &amp; Tactics</h2>
           </div>
-          <button id="btn-close-guide" class="glass-icon-btn" type="button" aria-label="닫기">
+          <button id="btn-close-guide" class="glass-icon-btn" type="button" aria-label="Close">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
               <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
@@ -265,78 +260,89 @@
 
         <div class="guide-cards-grid">
           <div class="g-card">
-            <div class="g-badge cyan">JUMP</div>
-            <strong>길이별 맞춤 도약</strong>
-            <p>짧게 탭하면 <b>단거리 호프</b>, 길게 누르면 <b>장거리 부스트 점프</b>로 2~3연속 장애물까지 넘을 수 있습니다.</p>
+            <div class="g-badge cyan">JUMP CONTROL</div>
+            <strong>Adaptive Leap Distance</strong>
+            <p><b>Quick tap</b> for crisp short hops, or <b>hold</b> to boost across wide trenches and 2–3× linked hazard clusters.</p>
           </div>
           <div class="g-card">
-            <div class="g-badge amber">WEAPONS</div>
-            <strong>펄스 총알 & 노바 바주카</strong>
-            <p>시작 시 총알 9발 + 노바 1발 지급! 총알은 <b>3발 명중 시 파괴</b>, 노바 바주카는 <b>1발 즉시 폭파</b>합니다.</p>
+            <div class="g-badge amber">ARSENAL</div>
+            <strong>Pulse Rifle &amp; Nova Bazooka</strong>
+            <p>Start with 9 Pulse + 1 Nova. <b>3 Pulse hits</b> shatter any obstacle; <b>1 Nova rocket</b> obliterates it instantly.</p>
           </div>
           <div class="g-card">
-            <div class="g-badge coral">OVERHEAD</div>
-            <strong>공중 장애물 판별</strong>
-            <p>낮은 드론·톱날은 <b>밑으로 통과하거나 위로 점프</b> 가능! 하늘 높이 솟은 레이저 벽은 <b>점프 금지·그냥 통과</b>하세요.</p>
+            <div class="g-badge coral">OVERHEAD HAZARDS</div>
+            <strong>Read the Sky Gates</strong>
+            <p>Ride under <b>or</b> leap over low drones &amp; blades. Towering laser gates are fatal mid-air — <b>stay grounded to slip under!</b></p>
           </div>
           <div class="g-card">
-            <div class="g-badge emerald">FLOW & JET</div>
-            <strong>실드 충전 & 무적 비행기</strong>
-            <p>언덕 위 <b>프리즘 조각</b>을 모아 1회 충돌 방어 실드를 충전하고, <b>비행기 아이템</b>으로 7초간 무적 비행하세요!</p>
+            <div class="g-badge emerald">SHIELD &amp; HYPER JET</div>
+            <strong>Aegis Shield &amp; 7s Jet Mode</strong>
+            <p>Collect <b>Prism Shards</b> to charge a 1-hit Aegis Shield. Grab rare <b>Jet Relics</b> for 7s of invincible supersonic flight.</p>
           </div>
         </div>
 
-        <button id="btn-guide-ok" class="btn-primary btn-full" type="button">이해했어요 · 출발하기</button>
+        <button id="btn-guide-ok" class="btn-primary btn-full" type="button">Got It · Launch Ride</button>
       </div>
     </div>
 
-    <!-- 일시정지 모달 -->
+    <!-- Pause Modal -->
     <div id="pause-modal" class="modal-overlay hidden">
       <div class="glass-modal compact-modal">
         <span class="modal-eyebrow">SYSTEM PAUSED</span>
-        <h2 class="modal-title">잠시 쉬어가기</h2>
-        <p class="modal-sub">준비되면 언제든 다시 질주를 이어가세요.</p>
+        <h2 class="modal-title">Take a Breather</h2>
+        <p class="modal-sub">Catch your rhythm and jump right back onto the track.</p>
         <div class="modal-btn-stack">
-          <button id="btn-resume" class="btn-primary btn-full" type="button">계속 달리기</button>
-          <button id="btn-toggle-hand-modal" class="btn-ghost btn-full" type="button">좌/우 터치 버튼 위치 바꾸기</button>
-          <button id="btn-restart-pause" class="btn-ghost btn-full" type="button">처음부터 다시 시작</button>
-          <button id="btn-back-title-pause" class="btn-danger-ghost btn-full" type="button">타이틀 화면으로</button>
+          <button id="btn-resume" class="btn-primary btn-full" type="button">Resume Ride</button>
+          <button id="btn-toggle-hand-modal" class="btn-ghost btn-full" type="button">Swap Left / Right Controls</button>
+          <button id="btn-restart-pause" class="btn-ghost btn-full" type="button">Restart Run</button>
+          <button id="btn-back-title-pause" class="btn-danger-ghost btn-full" type="button">Back to Title</button>
         </div>
       </div>
     </div>
 
-    <!-- 결과 / 클리어 모달 -->
+    <!-- Run Results / Victory Modal -->
     <div id="gameover-modal" class="modal-overlay hidden">
       <div class="glass-modal result-modal">
-        <div id="new-record-ribbon" class="record-ribbon hidden">NEW BEST RECORD</div>
+        <div id="new-record-ribbon" class="record-ribbon hidden">NEW PERSONAL BEST</div>
         <span id="result-eyebrow" class="modal-eyebrow">RUN COMPLETE</span>
         <h2 id="result-heading" class="modal-title result-title">CRASHED</h2>
-        <p id="crash-reason" class="modal-sub">장애물과 충돌했습니다.</p>
+        <p id="crash-reason" class="modal-sub">Collided with an obstacle.</p>
+
+        <!-- Compact Stage Mastery Progress Bar -->
+        <div class="result-stage-bar">
+          <div class="rsb-meta">
+            <span id="res-stage-progress-lbl">STAGE 01 / 50</span>
+            <span id="res-next-goal-lbl" class="rsb-goal">NEXT: LV.02</span>
+          </div>
+          <div class="rsb-track">
+            <div id="res-stage-progress-fill" class="rsb-fill"></div>
+          </div>
+        </div>
 
         <div class="result-grid">
           <div class="res-box primary">
-            <span class="res-k">주행 거리</span>
+            <span class="res-k">Distance</span>
             <strong id="res-distance" class="res-v mono-num">0 m</strong>
           </div>
           <div class="res-box gold">
-            <span class="res-k">최고 기록</span>
+            <span class="res-k">Personal Best</span>
             <strong id="res-best" class="res-v mono-num">0 m</strong>
           </div>
           <div class="res-box">
-            <span class="res-k">도달 스테이지 · 최고속도</span>
-            <strong id="res-level" class="res-v mono-num">LV.1/50</strong>
+            <span class="res-k">Stage · Top Speed</span>
+            <strong id="res-level" class="res-v mono-num">LV.01/50</strong>
           </div>
           <div class="res-box">
-            <span class="res-k">파괴 · 최대 콤보</span>
+            <span class="res-k">Shattered · Max Flow</span>
             <strong id="res-destroyed" class="res-v mono-num">0 · ×1</strong>
           </div>
         </div>
 
         <div class="modal-btn-stack">
-          <button id="btn-next-tier" class="btn-tier-up btn-full hidden" type="button">고수 단계로 도전하기</button>
+          <button id="btn-next-tier" class="btn-tier-up btn-full hidden" type="button">Enter PRO Tier (1.5× Obstacles)</button>
           <div class="modal-btn-row">
-            <button id="btn-back-title" class="btn-ghost" type="button">타이틀</button>
-            <button id="btn-retry" class="btn-primary flex-grow" type="button">다시 질주하기</button>
+            <button id="btn-back-title" class="btn-ghost" type="button">Title</button>
+            <button id="btn-retry" class="btn-primary flex-grow" type="button">Ride Again</button>
           </div>
         </div>
       </div>

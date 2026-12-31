@@ -1,4 +1,4 @@
-// 모던 Web Audio 프로시저럴 신스 효과음 + 다이내믹 신스웨이브 BGM & 햅틱 엔진
+// Modern Web Audio procedural synth SFX, dynamic synthwave BGM, and mobile haptic engine
 class SoundManager {
   constructor() {
     this.ctx = null;
@@ -9,7 +9,7 @@ class SoundManager {
     this.enabled = true; // SFX toggle
     this.musicEnabled = true; // BGM toggle
 
-    // BGM 시퀀서 상태
+    // BGM sequencer state
     this.bgmInterval = null;
     this.bgmStep = 0;
     this.bgmLevel = 1;
