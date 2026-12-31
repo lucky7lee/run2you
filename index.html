@@ -15,26 +15,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Portrait Orientation Prompt -->
-  <div id="portrait-overlay" class="portrait-overlay">
-    <div class="portrait-card">
-      <div class="rotate-graphic" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="58" height="58" fill="none">
-          <rect x="20" y="10" width="24" height="44" rx="5" stroke="currentColor" stroke-width="2.5" />
-          <circle cx="32" cy="48" r="1.8" fill="currentColor" />
-          <path d="M51 22A22 22 0 0 1 44 50" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
-          <path d="M47 45l-3.5 5.5 6.2.4" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </div>
-      <h2>Rotate to Landscape</h2>
-      <p>RUN 2 YOU is crafted exclusively for mobile landscape speed and precision controls.</p>
-      <button id="btn-force-landscape" class="btn-primary btn-full" type="button">
-        Rotation Locked? Force Landscape
-      </button>
-    </div>
-  </div>
-
-  <!-- Main App Wrapper -->
+  <!-- Main App Wrapper (auto-rotates to landscape immediately on portrait smartphones) -->
   <div id="app-wrapper">
     <canvas id="game-canvas"></canvas>
 
@@ -300,13 +281,17 @@
       </div>
     </div>
 
-    <!-- Run Results / Victory Modal -->
+    <!-- Run Results / Victory Modal (sleek landscape-native compact card) -->
     <div id="gameover-modal" class="modal-overlay hidden">
       <div class="glass-modal result-modal">
-        <div id="new-record-ribbon" class="record-ribbon hidden">NEW PERSONAL BEST</div>
-        <span id="result-eyebrow" class="modal-eyebrow">RUN COMPLETE</span>
-        <h2 id="result-heading" class="modal-title result-title">CRASHED</h2>
-        <p id="crash-reason" class="modal-sub">Collided with an obstacle.</p>
+        <div class="result-top-row">
+          <div class="result-title-group">
+            <span id="result-eyebrow" class="modal-eyebrow">RUN COMPLETE</span>
+            <h2 id="result-heading" class="modal-title result-title">CRASHED</h2>
+          </div>
+          <div id="new-record-ribbon" class="record-ribbon hidden">NEW PERSONAL BEST</div>
+        </div>
+        <p id="crash-reason" class="modal-sub result-reason">Collided with an obstacle.</p>
 
         <!-- Compact Stage Mastery Progress Bar -->
         <div class="result-stage-bar">
@@ -329,11 +314,11 @@
             <strong id="res-best" class="res-v mono-num">0 m</strong>
           </div>
           <div class="res-box">
-            <span class="res-k">Stage · Top Speed</span>
-            <strong id="res-level" class="res-v mono-num">LV.01/50</strong>
+            <span class="res-k">Top Speed</span>
+            <strong id="res-level" class="res-v mono-num">108 km/h</strong>
           </div>
           <div class="res-box">
-            <span class="res-k">Shattered · Max Flow</span>
+            <span class="res-k">Shattered · Flow</span>
             <strong id="res-destroyed" class="res-v mono-num">0 · ×1</strong>
           </div>
         </div>

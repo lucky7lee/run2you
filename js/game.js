@@ -160,15 +160,6 @@ class Run2YouGame {
     this.elStartBest = document.getElementById('start-best-score');
     this.elStartBest.textContent = `${this.bestMeters.toLocaleString()} m`;
 
-    const btnForceLandscape = document.getElementById('btn-force-landscape');
-    if (btnForceLandscape) {
-      btnForceLandscape.addEventListener('click', () => {
-        document.body.classList.add('force-landscape');
-        this.tryLockLandscape();
-        setTimeout(() => this.resize(), 80);
-      });
-    }
-
     // Bike Skin Picker
     document.querySelectorAll('#skin-picker .skin-dot').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -390,11 +381,20 @@ class Run2YouGame {
     });
   }
 
-  // Crisp Retina DPR canvas resize
+  // Automatic landscape + Retina DPR canvas resize + logical compact-height classes
   resize() {
+    const isPortrait = window.innerHeight > window.innerWidth;
+    document.body.classList.toggle('force-landscape', isPortrait);
+
     const wrapper = document.getElementById('app-wrapper');
-    const w = wrapper.clientWidth || window.innerWidth;
-    const h = wrapper.clientHeight || window.innerHeight;
+    // Use logical landscape dimensions (even when rotated 90deg from portrait)
+    const w = wrapper.clientWidth || Math.max(window.innerWidth, window.innerHeight);
+    const h = wrapper.clientHeight || Math.min(window.innerWidth, window.innerHeight);
+
+    document.body.classList.toggle('compact-height', h <= 450);
+    document.body.classList.toggle('ultra-compact', h <= 355);
+    document.body.classList.toggle('compact-width', w <= 700);
+
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.width = w;
     this.height = h;
@@ -642,7 +642,7 @@ class Run2YouGame {
     document.getElementById('res-distance').textContent = `${this.currentMeters.toLocaleString()} m`;
     document.getElementById('res-best').textContent = `${this.bestMeters.toLocaleString()} m`;
     const kmh = Math.round(this.speedPx * 0.36);
-    document.getElementById('res-level').textContent = `LV.${String(this.level).padStart(2, '0')}/50 · ${kmh}km/h`;
+    document.getElementById('res-level').textContent = `${kmh} km/h`;
     document.getElementById('res-destroyed').textContent = `${this.destroyedCount} · ×${this.maxCombo}`;
     this.syncTitleSelectors();
 

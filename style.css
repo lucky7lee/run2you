@@ -62,7 +62,20 @@ html, body {
   background: var(--bg-ink);
 }
 
-/* Forced landscape mode when smartphone rotation is locked */
+/* Instant auto-landscape on portrait smartphones (no prompt, zero flash) */
+@media screen and (orientation: portrait) {
+  #app-wrapper {
+    position: fixed;
+    top: 0;
+    left: 100vw;
+    width: 100vh;
+    width: 100dvh;
+    height: 100vw;
+    transform-origin: top left;
+    transform: rotate(90deg);
+  }
+}
+
 body.force-landscape #app-wrapper {
   position: fixed;
   top: 0;
@@ -78,64 +91,6 @@ body.force-landscape #app-wrapper {
   display: block;
   width: 100%;
   height: 100%;
-}
-
-/* Portrait Prompt Overlay */
-.portrait-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  background: radial-gradient(circle at 50% 30%, rgba(18, 25, 48, 0.96), rgba(6, 9, 20, 0.98));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  text-align: center;
-}
-
-@media screen and (orientation: portrait) {
-  body:not(.force-landscape) .portrait-overlay {
-    display: flex;
-  }
-}
-
-.portrait-card {
-  max-width: 340px;
-  width: 100%;
-  background: rgba(15, 23, 42, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 26px;
-  padding: 30px 24px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-}
-
-.rotate-graphic {
-  color: var(--text-primary);
-  margin-bottom: 14px;
-  display: flex;
-  justify-content: center;
-  animation: gentleTilt 2.2s ease-in-out infinite;
-}
-
-@keyframes gentleTilt {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-18deg); }
-}
-
-.portrait-card h2 {
-  font-size: 21px;
-  font-weight: 800;
-  margin-bottom: 8px;
-  letter-spacing: -0.02em;
-}
-
-.portrait-card p {
-  font-size: 13px;
-  color: var(--text-secondary);
-  line-height: 1.55;
-  margin-bottom: 22px;
 }
 
 /* Ultra-slim Top Stage Progress Rail */
@@ -1048,24 +1003,63 @@ body.force-landscape #app-wrapper {
 
 .record-ribbon {
   display: inline-block;
-  padding: 4px 14px;
+  padding: 4px 12px;
   border-radius: 99px;
   background: linear-gradient(90deg, #fbbf24, #fb7185);
   color: #090b16;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 900;
-  letter-spacing: 0.12em;
-  margin-bottom: 6px;
+  letter-spacing: 0.1em;
   box-shadow: 0 6px 20px rgba(251, 191, 36, 0.35);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Sleek Landscape-Native Result Modal (compact, never clipped on any phone) */
+.result-modal {
+  width: min(560px, 92%);
+  padding: 15px 18px;
+  text-align: left;
+  border-radius: 20px;
+}
+
+.result-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.result-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.result-modal .modal-eyebrow {
+  margin-bottom: 0;
+  font-size: 9.5px;
+}
+
+.result-modal .result-title {
+  font-size: 22px;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+}
+
+.result-reason {
+  font-size: 11.5px;
+  margin: 4px 0 9px;
+  line-height: 1.35;
 }
 
 /* Result Stage Progress Strip */
 .result-stage-bar {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 8px 12px;
-  margin-bottom: 10px;
+  border-radius: 11px;
+  padding: 6px 10px;
+  margin-bottom: 8px;
   text-align: left;
 }
 
@@ -1074,10 +1068,10 @@ body.force-landscape #app-wrapper {
   justify-content: space-between;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 800;
   color: var(--text-secondary);
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .rsb-goal {
@@ -1086,7 +1080,7 @@ body.force-landscape #app-wrapper {
 
 .rsb-track {
   width: 100%;
-  height: 6px;
+  height: 5px;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.1);
   overflow: hidden;
@@ -1099,18 +1093,21 @@ body.force-landscape #app-wrapper {
   background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6);
 }
 
+/* 4-Column Landscape KPI Row (cuts height dramatically & looks super clean) */
 .result-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  margin-bottom: 14px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-bottom: 10px;
 }
 
 .res-box {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  padding: 9px 12px;
+  border-radius: 12px;
+  padding: 7px 9px;
+  text-align: center;
+  min-width: 0;
 }
 
 .res-box.primary {
@@ -1125,16 +1122,23 @@ body.force-landscape #app-wrapper {
 
 .res-k {
   display: block;
-  font-size: 10px;
+  font-size: 9px;
   color: var(--text-secondary);
   margin-bottom: 2px;
   letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .res-v {
-  font-size: 16.5px;
+  display: block;
+  font-size: 13.5px;
   font-weight: 800;
   color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .res-box.primary .res-v { color: #7dd3fc; }
@@ -1144,7 +1148,7 @@ body.force-landscape #app-wrapper {
 .modal-btn-stack {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .modal-btn-row {
@@ -1157,10 +1161,10 @@ body.force-landscape #app-wrapper {
 
 .btn-primary, .btn-ghost, .btn-danger-ghost, .btn-tier-up {
   border: none;
-  border-radius: 14px;
-  padding: 11px 20px;
+  border-radius: 12px;
+  padding: 10px 18px;
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 800;
   letter-spacing: 0.02em;
   cursor: pointer;
@@ -1192,42 +1196,62 @@ body.force-landscape #app-wrapper {
 .btn-tier-up {
   background: linear-gradient(135deg, #fde047 0%, #fb923c 50%, #f43f5e 100%);
   color: #090b16;
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 900;
   box-shadow: 0 10px 30px rgba(251, 146, 60, 0.45);
 }
 
-/* Compact Smartphone Landscape Optimization (e.g., 844x390, 667x375) */
-@media screen and (max-height: 430px) {
-  .jump-orb { width: 82px; height: 82px; }
-  .bullet-orb { width: 78px; height: 78px; }
-  .bazooka-orb { width: 64px; height: 64px; }
-  .orb-label { font-size: 10px; }
-  .orb-sub { font-size: 7.5px; }
-  .dist-main { font-size: 18px; }
-  .hud-dist-card { padding: 5px 10px; min-width: 92px; }
-  .stage-pill { padding: 5px 11px; font-size: 11px; gap: 6px; }
-  .btn-play-hero { padding: 12px 20px 12px 24px; font-size: 16px; gap: 11px; }
-  .hero-tagline { margin-bottom: 10px; font-size: 12px; }
-  .glass-modal { padding: 13px 18px; border-radius: 20px; }
-  .modal-header-row { margin-bottom: 8px; }
-  .modal-title { font-size: 19px; }
-  .result-title { font-size: 21px; }
-  .modal-sub { margin-bottom: 8px; font-size: 11.5px; }
-  .guide-modal-box { width: min(680px, 95%); }
-  .guide-cards-grid { gap: 7px; margin-bottom: 10px; }
-  .g-card { padding: 8px 10px; border-radius: 12px; }
-  .g-badge { margin-bottom: 3px; font-size: 8.5px; }
-  .g-card strong { font-size: 12px; margin-bottom: 2px; }
-  .g-card p { font-size: 10.5px; line-height: 1.35; }
-  .btn-primary, .btn-ghost, .btn-danger-ghost, .btn-tier-up { padding: 9px 15px; font-size: 13px; border-radius: 12px; }
-  .result-stage-bar { padding: 6px 10px; margin-bottom: 7px; }
-  .result-grid { gap: 6px; margin-bottom: 9px; }
-  .res-box { padding: 6px 10px; }
-  .res-v { font-size: 14.5px; }
-}
+/* Compact Smartphone Landscape Optimization — works identically in BOTH physical landscape AND auto-rotated portrait! */
+body.compact-height .jump-orb { width: 82px; height: 82px; }
+body.compact-height .bullet-orb { width: 78px; height: 78px; }
+body.compact-height .bazooka-orb { width: 64px; height: 64px; }
+body.compact-height .orb-label { font-size: 10px; }
+body.compact-height .orb-sub { font-size: 7.5px; }
+body.compact-height .dist-main { font-size: 18px; }
+body.compact-height .hud-dist-card { padding: 5px 10px; min-width: 92px; }
+body.compact-height .stage-pill { padding: 5px 11px; font-size: 11px; gap: 6px; }
+body.compact-height .btn-play-hero { padding: 12px 20px 12px 24px; font-size: 16px; gap: 11px; }
+body.compact-height .hero-tagline { margin-bottom: 10px; font-size: 12px; }
+body.compact-height .glass-modal { padding: 12px 16px; border-radius: 18px; }
+body.compact-height .modal-header-row { margin-bottom: 8px; }
+body.compact-height .modal-title { font-size: 18px; }
+body.compact-height .result-modal .result-title { font-size: 20px; }
+body.compact-height .modal-sub { margin-bottom: 7px; font-size: 11px; }
+body.compact-height .guide-modal-box { width: min(680px, 95%); }
+body.compact-height .guide-cards-grid { gap: 7px; margin-bottom: 9px; }
+body.compact-height .g-card { padding: 7px 10px; border-radius: 11px; }
+body.compact-height .g-badge { margin-bottom: 3px; font-size: 8.5px; }
+body.compact-height .g-card strong { font-size: 11.5px; margin-bottom: 2px; }
+body.compact-height .g-card p { font-size: 10px; line-height: 1.32; }
+body.compact-height .btn-primary,
+body.compact-height .btn-ghost,
+body.compact-height .btn-danger-ghost,
+body.compact-height .btn-tier-up { padding: 8px 14px; font-size: 12.5px; border-radius: 11px; }
+body.compact-height .result-modal { width: min(530px, 90%); padding: 11px 16px; }
+body.compact-height .result-stage-bar { padding: 5px 9px; margin-bottom: 7px; }
+body.compact-height .result-grid { gap: 6px; margin-bottom: 8px; }
+body.compact-height .res-box { padding: 6px 7px; border-radius: 10px; }
+body.compact-height .res-v { font-size: 12.5px; }
 
-@media screen and (max-width: 700px) {
-  .hide-xs { display: none; }
-  .quick-legend { font-size: 9.5px; padding: 4px 10px; }
-}
+/* Extra-tight mobile browser chrome (<= 355px usable height) */
+body.ultra-compact .title-screen { padding: 10px 18px 12px; }
+body.ultra-compact .hero-title { font-size: 32px; }
+body.ultra-compact .hero-tagline { margin: 3px 0 8px; font-size: 11px; }
+body.ultra-compact .glass-modal { padding: 10px 14px; }
+body.ultra-compact .compact-modal { width: min(340px, 88%); }
+body.ultra-compact .compact-modal .modal-sub { display: none; }
+body.ultra-compact .result-modal { padding: 9px 14px; }
+body.ultra-compact .result-reason { margin: 2px 0 6px; font-size: 10.5px; }
+body.ultra-compact .result-stage-bar { padding: 4px 8px; margin-bottom: 5px; }
+body.ultra-compact .result-grid { margin-bottom: 7px; }
+body.ultra-compact .res-box { padding: 5px 6px; }
+body.ultra-compact .btn-primary,
+body.ultra-compact .btn-ghost,
+body.ultra-compact .btn-danger-ghost,
+body.ultra-compact .btn-tier-up { padding: 7px 12px; font-size: 12px; }
+body.ultra-compact .jump-orb { width: 72px; height: 72px; }
+body.ultra-compact .bullet-orb { width: 70px; height: 70px; }
+body.ultra-compact .bazooka-orb { width: 58px; height: 58px; }
+
+body.compact-width .hide-xs { display: none; }
+body.compact-width .quick-legend { font-size: 9.5px; padding: 4px 10px; }
